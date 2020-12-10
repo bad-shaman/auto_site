@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <a6>  данные из таблицы class polet_obshee(models.Model)____результат</a6>{{ polet_obshee.kvs }}
+    {{ polet_obshee.Zadaza_shastnaia }}
+    <p> результат выбора органов безопасности</p>
+    {% for org in  posts%}
+    <a8>{{ org }}</a8>
+    {% endfor %}
+    <p> данные переданы через class polet_detail таким образом можно
+        соединять несколько фильтров по разным таблицам</p>
+    <a6>{{ postss }}></a6>
+
+{% endblock content %}

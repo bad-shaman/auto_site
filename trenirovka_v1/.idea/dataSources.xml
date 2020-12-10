@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
+    <data-source source="LOCAL" name="Django default" uuid="402b01f9-e0bd-4689-9a3e-af1369fa7ba7">
+      <driver-ref>postgresql</driver-ref>
+      <synchronize>true</synchronize>
+      <imported>true</imported>
+      <remarks>$PROJECT_DIR$/trenirovka_v1/settings.py</remarks>
+      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
+      <jdbc-url>jdbc:postgresql://127.0.0.1:5432/data</jdbc-url>
+    </data-source>
+    <data-source source="LOCAL" name="db_2" uuid="adef62ae-d520-4c24-92b5-d987c3841883">
+      <driver-ref>sqlite.xerial</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>org.sqlite.JDBC</jdbc-driver>
+      <jdbc-url>jdbc:sqlite:L:\PROJECT_PYTHON!!!\trenirovka_v1\db_2.sqlite3</jdbc-url>
+    </data-source>
+  </component>
+</project>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- основное окно (родитель)-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <!-- подключение модулей bootstrap-->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
+          integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <ul>
+        <li>
+             <a class="nav_link"href={% url 'add_poezdka_url' %}>Основной вввод данных о поездке</a>
+                ОСНОВНОЙ_рабочий
+            </a>
+        </li>
+        <li>
+              <a href={% url 'list_poezdka_url' %}> _Вывод данных поездки_</a>
+                рабочий
+            </a>
+        </li>
+
+         <li>
+
+               <a href={% url 'add_marshrut_url' %}> !Межрегион маршрут ввод+</a>-->
+                заблокировано
+            </a>
+        </li>
+        <li>
+              <a href={% url 'list_marshrut_url' %}> _Вывод данных МАРШРУТА_</a>
+                рабочий
+            </a>
+        </li>
+    </ul>
+
+
+
+
+
+    <!-- 'add_polet' функция вызова ввода общих двнных о полете-->
+
+
+    <a href='#'> ________Года в БД+ __________</a>
+ <a href="#">Ввод основных данных</a>
+    <a href="#"> ________Вывод __________</a>
+
+</head>
+<body>
+
+    <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+
+        <a class="nav_link"href="#">Основной вввод данных о поездке</a>
+        <!--<a class="nav_link"href="#">Уточнение межрегиональных перевозок</a>
+        <a class="nav_link"href="#"> Уточнение региональных перевозок</a>
+        <a class="nav_link"href="#"> Просмотр введеных сведений о межрегиоальны перевозок</a>
+-->
+
+    </div>
+
+<div class="container mt-5">
+    <div class="row">
+        <!-- шестиколоночный контейнер с отступом 2-->
+        <div class="col-6 offset-md-2">
+
+
+        <!-- cюда будут всталяться значения -->
+            {% block content %}
+
+
+
+            {% endblock %}</div>
+
+    </div>
+</div>
+
+</body>
+</html>

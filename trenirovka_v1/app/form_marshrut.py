@@ -1,0 +1,20 @@
+from django.forms import ModelForm
+from django import forms
+from app.model_marshrut import model_marshrut_class
+from app.model_poezdka import poezdka
+from django.forms.formsets import formset_factory
+
+class form_marshrut_class(ModelForm):
+    class Meta:
+        model = model_marshrut_class
+
+        fields = ('viezd', "punkt_1")
+
+
+    def __init__(self, *args, **kwargs):
+            # ИНЦИЦЛИЗИРУЕМ НАЧАЛЬНЫЕ ЗНАЧЕНИЯ РОДИТЕЛЯ
+            super(form_marshrut_class, self).__init__(*args, **kwargs)
+            # УСТАНАВЛИВАЕМ ЗНАЧЕНИЕ ПОЛЯ 'polet' НА ПОСЛЕДНЕЕ ВВЕДЕННОЕ
+            # ЗНАЧЕНИЕ В БАЗУ
+            self.fields['viezd'].initial = poezdka.objects.last()
+

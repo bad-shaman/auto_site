@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+# начало контента который будет вставлен в бвзовый /'base.html'/
+{%  block content %}
+        # начало блока формы /method="POST"/ -- определяет передачу данных серверу
+        <form  method="POST">
+
+            # токен безопасности
+            {% csrf_token %}
+
+            # табличное представление данных
+            <table>
+               {{ form.as_table }}
+                {% for form in formset %}
+                        {{ form }}
+                          <button onclick="addInput()">Add</button>
+                            <p></p>
+
+                {% endfor %}
+
+
+            </table>
+
+            # кнопка добавлеия данных
+            <input type="submit" value="Отправить++">
+
+        </form>
+        <p></p>
+        <button onclick="addInput()">Add</button>
+
+
+{%  endblock content %}
+

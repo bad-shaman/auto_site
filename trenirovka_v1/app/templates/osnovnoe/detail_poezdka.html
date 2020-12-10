@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    {% for poezdka in posts %}
+    <h1> {{ poezdka.av_park}}</h1>
+    {% endfor %}
+    {{ tekushi }} сведения о текщей записи ТЕКУЩей ЗАПИСЬ
+
+{% endblock content %}
