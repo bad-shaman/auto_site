@@ -11,12 +11,14 @@
             # табличное представление данных
             <table>
                {{ form.as_table }}
-                {% for form in formset %}
-                        {{ form }}
+                {{ form.as_table }}
+                {{ form.as_table }}
+             <!--   {#% for form in formset %#}
+                        {-{ form }}
                           <button onclick="addInput()">Add</button>
                             <p></p>
 
-                {% endfor %}
+                {#% endfor %#}-->
 
 
             </table>
