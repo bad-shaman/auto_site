@@ -8,27 +8,26 @@
             # токен безопасности
             {% csrf_token %}
 
-            # табличное представление данных
             <table>
-               {{ form.as_table }}
-                {{ form.as_table }}
-                {{ form.as_table }}
-             <!--   {#% for form in formset %#}
-                        {-{ form }}
-                          <button onclick="addInput()">Add</button>
-                            <p></p>
+                {{ formset.management_form }}
 
-                {#% endfor %#}-->
 
+                {% for contact in formset %}
+                        {{  contact.as_p }}
+
+                         <p></p>
+                {% endfor %}
+                 <button class="user-sent" type="submit" value="Send"> Send</button>
 
             </table>
+ <input type="submit" value="Отправить данные++">
 
-            # кнопка добавлеия данных
-            <input type="submit" value="Отправить++">
+
 
         </form>
         <p></p>
-        <button onclick="addInput()">Add</button>
+
+    <!--<button onclick="addInput()">Add</button>-->
 
 
 {%  endblock content %}

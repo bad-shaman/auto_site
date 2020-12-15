@@ -1,41 +1,84 @@
 from django.urls import reverse_lazy, reverse
+from django.http import HttpResponseRedirect
 from django.views.generic import CreateView, DeleteView
+from django.forms import ModelForm, modelformset_factory
+
 
 from django.views.generic import ListView, DetailView, UpdateView
 from django.forms import formset_factory, modelform_factory
+
 
 from app.form_marshrut import form_marshrut_class
 from app.model_marshrut import model_marshrut_class
 from app.model_poezdka import poezdka
 
-
+form_set=modelformset_factory(model_marshrut_class, form=form_marshrut_class, extra=1)
 # класс для добавленния данных в таблицу
 class add_marshrut(CreateView):
     """ Добавление данных о маршруте
     """
     model = model_marshrut_class  # модель данных
-    form_class = form_marshrut_class
+    form_class=form_marshrut_class
+
+    #form_class = form_marshrut_class
 
     template_name = "marshrut/add_marshrut.html"  # шаблон от куда данные считываются
     success_url = '.'
+    def get_context_data(self, **kwargs):
+        context = super(add_marshrut, self).get_context_data(**kwargs)
+        context['formset'] = modelformset_factory(model_marshrut_class, form=form_marshrut_class, extra=0)
 
+        return context
+
+
+'''
+    def get_context_data(self, **kwargs):
+        context = super(add_marshrut, self).get_context_data(**kwargs)
+        context['formset'] = form_set(queryset=model_marshrut_class.objects.none())
+        #context['day_form'] = DayForm()
+        return context
+
+    def post(self, request, *args, **kwargs):
+        formset = form_set(request.POST)
+        #day_form = DayForm(data=request.POST)
+        if formset.is_valid():
+            return self.form_valid(formset)
+
+    def form_valid(self, formset):
+        #day = day_form.cleaned_data['day']
+        instances = formset.save(commit=False)
+        for instance in instances:
+            #instance.day = day
+            instance.save()
+        return HttpResponseRedirect('"marshrut/add_marshrut.html')
+
+'''
     # form_class = formset_factory(form_marshrut_class, extra=5)
 
-    # функция для создания контекста для добавление в форму текщих пунктов маршрута
-    def get_context_data(self, **kwargs):
 
-        context = super().get_context_data(**kwargs)
+
+    # функция для создания контекста для добавление в форму текщих пунктов маршрута
+
+
+
+
+
+
+
+
 
         # определяем последнюю запись в  базе /poezdka/
-        ddd = poezdka.objects.last()
+        #ddd = poezdka.objects.last()
 
-        context['formset'] = formset_factory(form_marshrut_class, extra=3)
+        #context['formset'] = formset_factory(form_marshrut_class, extra=3)
+
+
         # context['bam']=modelform_factory
-        try:
-            context['polet_data'] = model_marshrut_class.objects.filter(viezd_id=ddd.id)
-        except:
-            context['polet_data'] = ''
-        return context
+        #try:
+        #    context['polet_data'] = model_marshrut_class.objects.filter(viezd_id=ddd.id)
+        #except:
+        #    context['polet_data'] = ''
+        #return context
 
 
 # класс для вывода данных по фильтру или сортировке
@@ -45,12 +88,6 @@ class marshrut_list(ListView):
     context_object_name = 'polet_ttt'
     template_name = 'marshrut/list_marshrut.html'
 
-    #УБРАТЬ!!!!!!!!!!!!!!!!!!!
-    #form_class = formset_factory(form_marshrut_class, extra=5)
-    #def get_context_data(self, **kwargs):
-    #    context = super(marshrut_list, self).get_context_data(**kwargs)
-    #    context['list_context'] = poezdka.objects.all()
-    #    return context
 
 
 
