@@ -11,10 +11,16 @@ class form_marshrut_class(ModelForm):
         fields = ('viezd', "punkt_1")
 
 
-    #def __init__(self, *args, **kwargs):
+    def __init__(self, *args, **kwargs):
             # ИНЦИЦЛИЗИРУЕМ НАЧАЛЬНЫЕ ЗНАЧЕНИЯ РОДИТЕЛЯ
-    #        super(form_marshrut_class, self).__init__(*args, **kwargs)
+            super(form_marshrut_class, self).__init__(*args, **kwargs)
             # УСТАНАВЛИВАЕМ ЗНАЧЕНИЕ ПОЛЯ 'polet' НА ПОСЛЕДНЕЕ ВВЕДЕННОЕ
             # ЗНАЧЕНИЕ В БАЗУ
-    #        self.fields['viezd'].initial = poezdka.objects.last()
+            self.fields['viezd'].initial = poezdka.objects.last()
 
+    #def clean(self):
+    #    data = self.cleaned_data
+    #    value = self.cleaned_data['viezd']
+    #    kol_marsh=value.kol_uzastov_marshruta
+    #    print (kol_marsh, '%%%%%%')
+    #    return data

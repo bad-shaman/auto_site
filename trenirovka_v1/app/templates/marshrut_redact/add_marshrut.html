@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+# начало контента который будет вставлен в бвзовый /'base.html'/
+{%  block content %}
+
+
+
+        <div id="content_marshrut" class="last-related">
+
+            # начало блока формы /method="POST"/ -- определяет передачу данных серверу
+            <form  method="POST">
+
+                    # токен безопасности
+                    {% csrf_token %}
+
+                    <table>
+                        <!--{={ formset.management_form }}-->
+
+                        {{ formset }}
+
+                        <!--{-% for contact in formset %}
+                        {-{  contact.as_p }}
+
+                         <p></p>
+                        {-% endfor %}-->
+                        <button class="user-sent" type="submit" value="Send"> Send</button>
+
+                    </table>
+                    <input type="submit" value="Отправить данные++">
+
+                </form>
+             <p></p>
+        </div>
+
+
+
+
+
+    <!--<button onclick="addInput()">Add</button>-->
+
+
+{%  endblock content %}
+

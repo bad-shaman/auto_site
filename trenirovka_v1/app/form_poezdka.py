@@ -3,6 +3,9 @@ from django.forms import ModelForm, TextInput, DateInput, Textarea
 from django.core.exceptions import ValidationError
 from app.model_poezdka import poezdka
 from django import forms
+from django.forms import ModelForm, modelformset_factory
+from app.model_marshrut import model_marshrut_class
+from app.form_marshrut import form_marshrut_class
 
 class form_poezdka_class(ModelForm):
     class Meta:
@@ -34,3 +37,12 @@ class form_poezdka_class(ModelForm):
     #                               label='Выполненые полеты',
     #                               help_text='Сведения о полете!',
     #                               widget=forms.widgets.Select(attrs={'size': 24}))
+
+    def clean(self):
+        data = self.cleaned_data
+        value = self.cleaned_data['kol_uzastov_marshruta']
+        kol_marsh=value
+        print (kol_marsh, 'окно выезд')
+        #form_set = modelformset_factory(model_marshrut_class, form=form_marshrut_class, extra=kol_marsh)
+
+        return data

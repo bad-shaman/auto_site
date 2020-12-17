@@ -21,7 +21,7 @@ class add_poezdka(CreateView):
 
     # в случае успешного добавления (реверс обратное преобразование)
     success_url = reverse_lazy(
-        'add_poezdka_url')  # интернет адрес (именованный) по которому будет выполнено перенаправление после выполнения
+        'add_marshrut_url')  # интернет адрес (именованный) по которому будет выполнено перенаправление после выполнения
 
 
 class poezdka_list(ListView):
@@ -62,8 +62,8 @@ class poezdka_detail(DetailView):
 
         context['tekushi'] = poezdka.objects.filter(id=self.kwargs['pk'])  # выбор текущей записи, контекст 'tekushi'
         # будет доступенв шаблоне 'osnovnoe/detail_poezdka.html'
-        return context
 
+        return context
 
 
 
