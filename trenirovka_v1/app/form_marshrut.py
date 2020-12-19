@@ -24,3 +24,4 @@ class form_marshrut_class(ModelForm):
     #    kol_marsh=value.kol_uzastov_marshruta
     #    print (kol_marsh, '%%%%%%')
     #    return data
+

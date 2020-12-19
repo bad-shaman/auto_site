@@ -11,7 +11,7 @@ from app.form_marshrut import form_marshrut_class
 from app.model_marshrut import model_marshrut_class
 from app.views_poezdka import poezdka_detail
 from app.model_poezdka import poezdka
-from app.model_poezdka import poezdka, kov_marsh
+from app.model_poezdka import poezdka
 
 
 class add_marshrut(CreateView):
@@ -24,16 +24,52 @@ class add_marshrut(CreateView):
     success_url = '.'
     formset = None
 
+    # РАЗДЕЛ ДЛЯ ДОБВАЛЕНИЯ В ОДНОМ ОКНЕ НЕСКОЛЬКИХ ЗАПИСЕЙ
     def get(self, request, *args, **kwargs):
+
+
+        '''Модуль для получения количества элементов маршрута (взлет/посдка) '''
+        obj_model = poezdka # cоздаем класс базы на основе  класса /poezdka/
+        last = obj_model.objects.all().order_by('id').last()# последнее значение запсиси в БД  /poezdka/
+        # ДОСЕМ ЗНАЧЕНИЕ количество элементов (участков) маршрута  ИЗ "last_helpdesk"
+        zl = last. kol_uzastov_marshruta
+        # ПЕРЕВОД В ЗНАЧЕНИЯ В СТРОКУ
+        zl_str = str(zl)
+        id_poezka=last.id
+
+        # определение последней записи маршрута
+        obj_marshrut=model_marshrut_class.objects.filter(viezd__id=id_poezka)
+        #ob11=model_marshrut_class.objects.get(pk=id_poezka)
+        print(id_poezka,"ID крайнее значение базы     ", zl_str,"количество маршрута  ")
+
+
+        if obj_marshrut.count()==0:
+            print('ещё нет значения маршрута')
+        else:
+            print('есть значени!!!! маршрут!!!', obj_marshrut)
+
+        #form_read=form_marshrut_class(isinstance=obj_marshrut)
+
+
+        #mod = model_marshrut_class.objects.last()
+        form_set = modelformset_factory(model_marshrut_class, form=form_marshrut_class, extra=zl)
+        #form_set(isinstance=ob11)
         self.formset = form_set()
         return super(add_marshrut, self).get(request, *args, **kwargs)
 
+    # cоздается контекст 'formset' который передаеться форме
     def get_context_data(self, **kwargs):
+        ss=poezdka.objects.all().order_by('id').last()
+        id_poezka = ss.id
         context = super(add_marshrut, self).get_context_data(**kwargs)
         context['formset'] = self.formset
+        context['formt']=id_poezka
         return context
 
     def post(self, request, *args, **kwargs):
+
+
+        form_set = modelformset_factory(model_marshrut_class, form=form_marshrut_class, extra=0)
         self.formset = form_set(request.POST)
         if self.formset.is_valid():
             self.formset.save()
@@ -43,31 +79,19 @@ class add_marshrut(CreateView):
             messages.api.add_message(request, messages.SUCCESS, "Something is wrong!!!")
             return super(add_marshrut, self).get(request, *args, **kwargs)
 
-    def id_context_data(self, **kwargs):
-        context = super(poezdka).get_context_data(**kwargs)
-        context['tekushi'] = poezdka.objects.filter(id=self.kwargs['pk'])  # выбор текущей записи, контекст 'tekushi'
-        # будет доступенв шаблоне 'osnovnoe/detail_poezdka.html'
-        zapis_tekush = poezdka.objects.get(id=self.kwargs['pk'])
-
-        id_tek = zapis_tekush.kol_matsh()
-        print('****', id_tek)
-        return id_tek
-
-    def get_queryset(self):
-        return model_marshrut_class.objects.get(self.pk_url_kwarg)
+#form_set = modelformset_factory(model_marshrut_class, form=form_marshrut_class, extra=1)
 
 
-dff = add_marshrut.id_context_data
-print(dff, '+++')
-ert = poezdka.objects.last()
-d11 = ert.kol_uzastov_marshruta
-print('@@@@', d11)
-# kov_marsh = None
-if kov_marsh == None:
-    form_set = modelformset_factory(model_marshrut_class, form=form_marshrut_class, extra=1)
-else:
-    form_set = modelformset_factory(model_marshrut_class, form=form_marshrut_class, extra=3)
 
+#obj_model=model_marshrut_class
+# ФОРМА ОСНОВА ДЛЯ СОЗДАНИЕ ОКНА ДОБАВЛЕНИЯ ЗАПИССЕЙ
+
+#last_helpdesk = obj_model.objects.all().order_by('id').last()
+#print('последнее значение маршрутав базе', last_helpdesk)
+
+#obj_model=poezdka
+#last = obj_model.objects.all().order_by('id').last()
+#print("поездка край базы",last)
 '''
     def get_context_data(self, **kwargs):
         context = super(add_marshrut, self).get_context_data(**kwargs)

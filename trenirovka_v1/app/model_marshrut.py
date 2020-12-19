@@ -1,8 +1,6 @@
 # Create your models here.
 from django.db import models
-
 from app.model_poezdka import poezdka
-
 from app.id_funkzia import gen_id
 
 
@@ -15,7 +13,7 @@ class model_marshrut_class(models.Model):
 
 
 
-    # функция записи данных моделив две разные базы данных
+    # функция записи данных базы данных
     def save(self, *args, **kwargs):  # ALL the signature
 
         if not self.id:

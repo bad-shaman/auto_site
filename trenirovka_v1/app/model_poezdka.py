@@ -3,16 +3,6 @@ from django.shortcuts import reverse
 from app.id_funkzia import gen_id
 
 
-# функция генерации id ПУТЕМ ДОБАВЛЕНИЯ К НОМЕРУ  2083 В КОНЦЕ
-# СЧЕТЧИКА  НАПРИМЕР 20831  2083   И КОНЦЕ ДОБАВЛЯЕМ
-# АВТОИНКРЕМЕНТ
-
-
-kov_marsh = None
-num=0
-
-
-
 
 
 class poezdka(models.Model):
@@ -65,6 +55,7 @@ class poezdka(models.Model):
     obshi_vremia_poezki = models.TimeField(verbose_name="Общий время затраченное на поездку")
     kol_uzastov_marshruta = models.IntegerField(verbose_name="Количество частей маршрута")
 
+
     # функция для формирования url при нажатии кнопки /дополнительные сведения/ шаблон /detail_poezdka.html/
     def get_absolute_url(self):
         return reverse('detail_poezdka_url', kwargs={'pk': self.id})
@@ -96,26 +87,28 @@ class poezdka(models.Model):
 
     # функция добавление пользовательского ID
     def save(self, *args, **kwargs):  # ALL the signature
-        global kov_marsh
-        # если нет ещё ади то входим в условие
+
+        # если нет ещё ади то входим в условие выполняеться почти всегда
         if not self.id:
             nomer = 20830
             self.id = gen_id(nomer, poezdka)
             # print(gen_id(nomer), "?????")
+
 
         '''
         участок отвечающий за передачу оличества участков маршрута из базы 
         данных /poezdka/ в вьюху /views_marshrut/ что бы формировать в форме 
         нужное количество записей для ввода одновременно
         '''
-
-        kov_marsh=self.kol_uzastov_marshruta  # текущее значение попля (столбца)
+        kov_marsh=self.kol_uzastov_marshruta  # текущее значение поля (столбца)
         self.proekt = self.kol_uzastov_marshruta
-        # kol_marsh(tekushi) # передаем её глобальной функции см. выше
+
+
         print('#####', kov_marsh)
         super().save(*args, **kwargs)
         return self.proekt
 
+    # УТАНАВЛИВАЕТ ОГРАНИЧЕНИЯ К БАЗЕ
     class Meta:
         # параметр для изменения параметров  базы
         # данных
