@@ -1,17 +1,18 @@
 from django.urls import reverse_lazy, reverse
-from django.http import HttpResponseRedirect
+
 from django.views.generic import CreateView, DeleteView
-from django.forms import ModelForm, modelformset_factory
+from django.forms import modelformset_factory
 from django.shortcuts import redirect
 from django.contrib import messages
 from django.views.generic import ListView, DetailView, UpdateView
-from django.forms import formset_factory, modelform_factory
+
 
 from app.form_marshrut import form_marshrut_class
 from app.model_marshrut import model_marshrut_class
-from app.views_poezdka import poezdka_detail
+
 from app.model_poezdka import poezdka
-from app.model_poezdka import poezdka
+
+from app.ap_traans import ap_tans
 
 
 class add_marshrut(CreateView):
@@ -25,6 +26,9 @@ class add_marshrut(CreateView):
     formset = None
 
     # РАЗДЕЛ ДЛЯ ДОБВАЛЕНИЯ В ОДНОМ ОКНЕ НЕСКОЛЬКИХ ЗАПИСЕЙ
+
+
+
     def get(self, request, *args, **kwargs):
 
 
@@ -40,21 +44,18 @@ class add_marshrut(CreateView):
         # определение последней записи маршрута
         obj_marshrut=model_marshrut_class.objects.filter(viezd__id=id_poezka)
         #ob11=model_marshrut_class.objects.get(pk=id_poezka)
-        print(id_poezka,"ID крайнее значение базы     ", zl_str,"количество маршрута  ")
+        #print(id_poezka,"ID крайнее значение базы     ", zl_str,"количество маршрута  ")
 
+        #if obj_marshrut.count()==0:
+        #    print('ещё нет значения маршрута')
+        #else:
+        #    print('есть значени!!!! маршрут!!!', obj_marshrut)
 
-        if obj_marshrut.count()==0:
-            print('ещё нет значения маршрута')
-        else:
-            print('есть значени!!!! маршрут!!!', obj_marshrut)
-
-        #form_read=form_marshrut_class(isinstance=obj_marshrut)
-
-
-        #mod = model_marshrut_class.objects.last()
         form_set = modelformset_factory(model_marshrut_class, form=form_marshrut_class, extra=zl)
         #form_set(isinstance=ob11)
-        self.formset = form_set()
+
+        #!!!!!!!!!!! Важно
+        self.formset = form_set(queryset=model_marshrut_class.objects.filter(viezd__id=id_poezka))
         return super(add_marshrut, self).get(request, *args, **kwargs)
 
     # cоздается контекст 'formset' который передаеться форме
@@ -74,46 +75,10 @@ class add_marshrut(CreateView):
         if self.formset.is_valid():
             self.formset.save()
             messages.api.add_message(request, messages.SUCCESS, "List of categories successfully changed")
-            return redirect("add_marshrut_url")
+            return redirect("add_vremia_url")
         else:
             messages.api.add_message(request, messages.SUCCESS, "Something is wrong!!!")
             return super(add_marshrut, self).get(request, *args, **kwargs)
-
-#form_set = modelformset_factory(model_marshrut_class, form=form_marshrut_class, extra=1)
-
-
-
-#obj_model=model_marshrut_class
-# ФОРМА ОСНОВА ДЛЯ СОЗДАНИЕ ОКНА ДОБАВЛЕНИЯ ЗАПИССЕЙ
-
-#last_helpdesk = obj_model.objects.all().order_by('id').last()
-#print('последнее значение маршрутав базе', last_helpdesk)
-
-#obj_model=poezdka
-#last = obj_model.objects.all().order_by('id').last()
-#print("поездка край базы",last)
-'''
-    def get_context_data(self, **kwargs):
-        context = super(add_marshrut, self).get_context_data(**kwargs)
-        context['formset'] = form_set(queryset=model_marshrut_class.objects.none())
-        #context['day_form'] = DayForm()
-        return context
-
-    def post(self, request, *args, **kwargs):
-        formset = form_set(request.POST)
-        #day_form = DayForm(data=request.POST)
-        if formset.is_valid():
-            return self.form_valid(formset)
-
-    def form_valid(self, formset):
-        #day = day_form.cleaned_data['day']
-        instances = formset.save(commit=False)
-        for instance in instances:
-            #instance.day = day
-            instance.save()
-        return HttpResponseRedirect('"marshrut/add_marshrut.html')
-
-'''
 
 
 # класс для вывода данных по фильтру или сортировке
@@ -122,9 +87,6 @@ class marshrut_list(ListView):
     paginate_by = 15
     context_object_name = 'polet_ttt'
     template_name = 'marshrut/list_marshrut.html'
-
-
-
 
 
 # класс уточнения одной записи в таблице
@@ -136,8 +98,8 @@ class marshrut_detail(DetailView):
 
     # poezdka.objects.get.last()  # выбор текущей записи, контекст 'tekushi'
 
-    # будет доступенв шаблоне 'osnovnoe/detail_poezdka.html'
 
+    # будет доступенв шаблоне 'osnovnoe/detail_poezdka.html'
     def guery_set(self):
         return self.request.GET.get('pk')
 

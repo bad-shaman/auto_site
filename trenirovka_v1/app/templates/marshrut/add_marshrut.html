@@ -18,11 +18,13 @@
 
                 {# { formset }#}
                 {# { formt }#}
-                {% for contact in formset %}
-                    {{ contact }}
+                {{ formset}}
+                {# { form.message.errors }#}
+                {#% for contact in formset %#}
+                    {# { contact }#}
                     {# {contact.id }#}
 
-                {% endfor %}
+                {#% endfor %#}
                 {#% if not contact.punkt_1 %#}
                                 {# { contact|length}#}
                         {#% else %#}

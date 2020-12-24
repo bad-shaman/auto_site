@@ -38,11 +38,12 @@ class form_poezdka_class(ModelForm):
     #                               help_text='Сведения о полете!',
     #                               widget=forms.widgets.Select(attrs={'size': 24}))
 
+    # получение из формы данных через метод /clean/
     def clean(self):
         data = self.cleaned_data
         value = self.cleaned_data['kol_uzastov_marshruta']
         kol_marsh=value
-        print (kol_marsh, 'окно выезд')
+        #print (kol_marsh, 'окно выезд')
         #form_set = modelformset_factory(model_marshrut_class, form=form_marshrut_class, extra=kol_marsh)
 
         return data
