@@ -53,7 +53,7 @@ class poezdka(models.Model):
                                choices=organ)
 
     obshi_vremia_poezki = models.TimeField(verbose_name="Общий время затраченное на поездку")
-    kol_uzastov_marshruta = models.IntegerField(verbose_name="Количество частей маршрута")
+    kol_uzastov_marshruta = models.IntegerField(verbose_name="Количество поездок при выполнении задачи")
 
 
     # функция для формирования url при нажатии кнопки /дополнительные сведения/ шаблон /detail_poezdka.html/
@@ -77,7 +77,7 @@ class poezdka(models.Model):
     #    return self.n12
     # функция для отображения определенных (в дунккции) данных, если не указать отображаеться объект модели
     def __str__(self):
-        return ' ID - {0}, АП - {1}, Дата - {2}, Время - {3}, Номер - {4} , Количество - {5}'.format(self.id,
+        return ' ID - {0}, АП - {1}, Дата - {2}, Время - {3}, Номер - {4} , Останоки - {5}'.format(self.id,
                                                                                                      self.av_park,
                                                                                                      self.renewal_date,
                                                                                                      self.vremia_nazala,

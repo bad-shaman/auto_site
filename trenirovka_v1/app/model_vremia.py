@@ -41,4 +41,4 @@ class model_vremia_viezda_class(models.Model):
         ordering = ['id']
 
     def __str__(self):
-        return "%s" % self.poezdka
+        return " %s  %s" % (self.poezdka, self.element)
