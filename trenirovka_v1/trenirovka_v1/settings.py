@@ -55,10 +55,11 @@ ROOT_URLCONF = 'trenirovka_v1.urls'
 
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'app/templates')]
+        'BACKEND': 'django.template.backends.django.DjangoTemplates', # подключение шаблнизатора DTL
+        #'django.template.backends.jinja2.Jinja2',
+        'DIRS': [os.path.join(BASE_DIR, 'app/templates')] # адрес шаблонов
         ,
-        'APP_DIRS': True,
+        'APP_DIRS': True, # искать  шаблоны или нет в вышеукзанных каталогах
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.debug',

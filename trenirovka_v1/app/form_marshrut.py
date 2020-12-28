@@ -17,6 +17,8 @@ class form_marshrut_class(ModelForm):
             # УСТАНАВЛИВАЕМ ЗНАЧЕНИЕ ПОЛЯ 'polet' НА ПОСЛЕДНЕЕ ВВЕДЕННОЕ
             # ЗНАЧЕНИЕ В БАЗУ
             self.fields['viezd'].initial = poezdka.objects.last()
+            self.fields['viezd'].disabled=True # делаем поле не редактируемым (что бы пользователь случайно не нарушил связи)
+
 
     #def clean(self):
     #    data = self.cleaned_data

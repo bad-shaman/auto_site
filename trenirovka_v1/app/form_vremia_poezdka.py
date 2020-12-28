@@ -21,4 +21,5 @@ class form_vremia_viezda_class(ModelForm):
         # значение поля 'polet' являеться queryset равным значение фильта по теекущему id
         # тоесть текущее значение поля / self.fields['poezdka'/ будет отображать только крайние
         # значения маршрута
-        self.fields['poezdka'].queryset = model_marshrut_class.objects.filter(viezd_id=ddd.id)
+        #self.fields['poezdka'].queryset = model_marshrut_class.objects.filter(viezd_id=ddd.id)
+        self.fields['poezdka'].queryset = model_marshrut_class.objects.all()
