@@ -3,7 +3,7 @@ from django.urls import path
 
 
 
-from app.views_poezdka import add_poezdka, poezdka_detail, poezdka_list, poezdka_update,poezdka_delete
+from app.views_poezdka import add_poezdka, poezdka_list, poezdka_update,poezdka_delete, poezdka_detail
 from  app.views_marshrut import add_marshrut, marshrut_detail, marshrut_list, marshrut_update, marshrut_delete
 from app.views_vrimia import add_vremia, vremia_detail, vremia_list, vremia_update, vremia_delete
 

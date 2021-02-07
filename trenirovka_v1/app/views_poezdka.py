@@ -2,6 +2,7 @@ from django.views.generic import CreateView, DeleteView
 from django.views.generic import ListView, DetailView, UpdateView
 from django.urls import reverse_lazy, reverse
 from app.model_poezdka import poezdka
+from app.model_marshrut import model_marshrut_class
 from app.form_poezdka import form_poezdka_class
 
 
@@ -42,28 +43,30 @@ class poezdka_list(ListView):
 
     template_name = 'osnovnoe/poezdka_list.html'  # шаблон куда данные записываются
 
-
 class poezdka_detail(DetailView):
-    '''класс уточнения одной записи в таблице'''
+    model = poezdka# подключаем модель к базе данных
+    #queryset = poezdka.objects.all()  # атрибут класса для фильтрации
+    print("ddd")
+    template_name = 'marshrut/list_marshrut.html'
 
-    model = poezdka  # подключаем модель к базе данных
+    # будет доступенв шаблоне 'osnovnoe/detail_poezdka.html'
+    #def guery_set(self):
+    #    print('***',self.request.GET.get('pk') )
+    #    return self.request.GET.get('pk')
 
-    # context_object_name = 'polets' # если нужно переименовать объект предающийся шаблонизатору
-
-    template_name = 'osnovnoe/detail_poezdka.html'  # шаблон куда данные записываются
-
-    # Функция передачи контекста в шаблон
+    # передает в шаблон объект posts которому моежт присвоен результат
+    # фильтра любой таблицы (как доуточнение)
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['posts'] = poezdka.objects.all() # выбор всех записей
 
-        context['viborka'] = poezdka.objects.exclude(
-            id=self.kwargs['pk'])  # выбор всех записей в базе данных кроме текущей
 
-        context['tekushi'] = poezdka.objects.filter(id=self.kwargs['pk'])  # выбор текущей записи, контекст 'tekushi'
-        # будет доступенв шаблоне 'osnovnoe/detail_poezdka.html'
 
+        nn=self.kwargs['pk'] # текущее значения ади главной таблицы (таблицы )
+        context['polet_ttt'] = model_marshrut_class.objects.filter(viezd_id=nn)
+
+        print(nn, "текущее знапчение ади поездки")
         return context
+
 
 
 

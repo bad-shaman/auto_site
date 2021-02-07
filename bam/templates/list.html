@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}My courses{% endblock %}
+
+{% block content %}
+  <h1>Данные о поездках</h1>
+
+  <div class="module">
+    {% for course in object_list %}
+      <div class="course-info">
+        <h3>{{ course.title }}</h3>
+        <p>
+          <a href="{% url "course_edit" course.id %}">Редактировать выезд</a>
+          <a href="{% url "course_delete" course.id %}">Удалить запись</a>
+          <a href="{% url "course_module_update" course.id %}">Редактировать маршрут</a>
+
+
+            <a href="{% url "manage_course_list"  %}">Тест</a>
+            <a href="{% url "content_order"  %}">Тест2</a>
+
+
+
+          {% if course.modules.count > 0 %}
+            <a href="{% url "module_content_list" course.modules.first.id %}">Manage contents</a>
+          {% endif %}
+        </p>
+      </div>
+    {% empty %}
+      <p>Пока данных о поездке нет.</p>
+    {% endfor %}
+    <p>
+      <a href="{% url "course_create" %}" class="button">Создать поездку</a>
+    </p>
+  </div>
+{% endblock %}

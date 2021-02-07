@@ -1,13 +1,12 @@
 from django.urls import reverse_lazy, reverse
 
 from django.views.generic import CreateView, DeleteView
-from django.forms import modelformset_factory
+from django.forms import modelformset_factory, inlineformset_factory
 from django.shortcuts import redirect
 from django.contrib import messages
 from django.views.generic import ListView, DetailView, UpdateView
 from django.forms import BaseModelFormSet
 
-from app.form_vremia_poezdka2 import form_vremia_viezda_class2
 from app.form_vremia_poezdka import form_vremia_viezda_class  # форма
 from app.model_vremia import model_vremia_viezda_class  # модель базы данных
 from app.model_marshrut import model_marshrut_class
@@ -20,9 +19,6 @@ def kol_polet(obj_model_tekush):  # в качестве входных данн�
     obj_model = obj_model_tekush  # cоздаем класс базы на основе  класса /poezdka/
     last = obj_model.objects.all().order_by('id').last()  # последнее значение записи в БД  /poezdka/
     zl = last.kol_uzastov_marshruta  # ДОСтаЕМ ЗНАЧЕНИЕ количество элементов (участков) маршрута  ИЗ "last"
-    # которое являеться последней записью в базе данных
-
-    # id_poezka = last.id
 
     # блок для определения последней записи в базе
     try:
@@ -41,19 +37,10 @@ class BaseAuthorFormSet(BaseModelFormSet):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         id_poezka, zl = kol_polet(poezdka)
-        print('id_poezka из формы равно ',id_poezka)
-
-        #ddd = poezdka.objects.last()
-        #id_poezka=ddd.id
+        print('id_poezka из формы равно ', id_poezka)
 
         last = poezdka.objects.all().order_by('id').last()
 
-        #self.queryset= model_vremia_viezda_class.objects.filter(poezdka_id=last.id)# отображает форме выбранные записи
-
-        #self.queryset = model_marshrut_class.objects.filter(viezd__id=last.id) #
-        #ddd = poezdka.objects.last()
-        #self.fields['poezdka'].queryset = model_marshrut_class.objects.filter(viezd_id=ddd.id)
-        print('кверисет', self.queryset, 'id=',last.id)
 class add_vremia(CreateView):
     """ Добавление данных о маршруте
     """
@@ -65,39 +52,25 @@ class add_vremia(CreateView):
     obj_marshrut = None
     form_set1 = None
 
-    # def get_queryset(self):
-    #    return model_vremia_viezda_class.objects.get(self.pk_url_kwarg)
-
     # РАЗДЕЛ ДЛЯ ДОБВАЛЕНИЯ В ОДНОМ ОКНЕ НЕСКОЛЬКИХ ЗАПИСЕЙ
     def get(self, request, *args, **kwargs):
 
         id_poezka, zl = kol_polet(poezdka)
-        # определение последней записи маршрута
-        # obj_marshrut = model_vremia_viezda_class.objects.filter(poezdka__id=id_poezka)
-        # ob11=model_marshrut_class.objects.get(pk=id_poezka)
-
-        # if obj_marshrut.count() == 0:
-        #    print('ещё нет значения Времени___')
-        # else:
-        #    print('есть значени!!!! Времени!!!', obj_marshrut)
 
         zl = (zl + zl)
-        print('количнство элемнентов', zl)
 
-        # cоздаем объект класса/modelformset_factory/
-        # form_set1 = modelformset_factory(model_vremia_viezda_class, form=form_vremia_viezda_class, extra=zl)
-        #form_set1 = modelformset_factory(model_vremia_viezda_class,  fields=('poezdka', 'date_viezda','vremia_viezda','element'),formset=BaseAuthorFormSet, extra=zl)
-        # form_set(isinstance=ob11)
 
-        form_set1 = modelformset_factory(model_vremia_viezda_class,form=form_vremia_viezda_class2, extra=zl,can_delete=True)
+        # form_set1 = modelformset_factory(model_vremia_viezda_class,form=form_vremia_viezda_class2, extra=zl,can_delete=True)
+
 
         # !!!!!!!!!!! Важно
-        #self.formset=form_set1()
+        # self.formset=form_set1()
+        #cust = model_marshrut_class.objects.get(id=id_poezka)
+       #self.form_set = form_set1(isinstance=cust)
 
-        self.formset=form_set1(queryset=model_vremia_viezda_class.objects.none()) # если не нужно выводить значения
-        # из базы ----- ВЫВЕСТИ ПУСТУЮ ФОРМУ
 
-        #self.formset = form_set1(queryset=model_vremia_viezda_class.objects.filter(poezdka__id=id_poezka))
+
+        # self.formset = form_set1(queryset=model_vremia_viezda_class.objects.filter(poezdka__id=id_poezka))
         print('!!!!!!!!!!')
         return super(add_vremia, self).get(request, *args, **kwargs)
 
@@ -105,8 +78,8 @@ class add_vremia(CreateView):
     def get_context_data(self, **kwargs):
 
         context = super(add_vremia, self).get_context_data(**kwargs)
-
-        context['formset'] = self.formset
+        form_set1 = inlineformset_factory(poezdka, model_vremia_viezda_class, exclude=['viezd'])
+        context['formset'] = form_set1
 
         return context
 
@@ -114,10 +87,13 @@ class add_vremia(CreateView):
 
         form_set = modelformset_factory(model_vremia_viezda_class, form=form_vremia_viezda_class)
         self.formset = form_set(request.POST)
+        print('Классс', dir(self.form_set1))
         if self.formset.is_valid():
             self.formset.save()
             messages.api.add_message(request, messages.SUCCESS, "List of categories successfully changed")
+            print(self.formset.is_valid())
             return redirect("list_poezdka_url")
+
         else:
             messages.api.add_message(request, messages.SUCCESS, "Something is wrong!!!")
             return super(add_vremia, self).get(request, *args, **kwargs)

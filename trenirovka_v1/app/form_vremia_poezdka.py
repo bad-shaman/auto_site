@@ -1,7 +1,8 @@
-from django.forms import ModelForm
+from django.forms import ModelForm, inlineformset_factory
 from app.model_marshrut import model_marshrut_class
 from app.model_vremia import model_vremia_viezda_class
 from app.model_poezdka import poezdka
+#from
 
 
 class form_vremia_viezda_class(ModelForm):
@@ -23,3 +24,4 @@ class form_vremia_viezda_class(ModelForm):
         # значения маршрута
         #self.fields['poezdka'].queryset = model_marshrut_class.objects.filter(viezd_id=ddd.id)
         self.fields['poezdka'].queryset = model_marshrut_class.objects.all()
+#Setinlene=

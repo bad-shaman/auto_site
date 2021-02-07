@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Logged out{% endblock %}
+
+{% block content %}
+  <h1>Логина нет</h1>
+  <div class="module">
+    <p>Войдите под своим логином по следующе ссылке  <a href="{% url "login" %}">ссылка на вход</a>.</p>
+  </div>
+{% endblock %}

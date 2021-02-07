@@ -2,10 +2,9 @@
 {% block content %}
   <h6>{{ list_context }}</h6>
     {% for polett in polet_ttt %}
-  <h5> {{ polett }}</h5>
-     <a href="{% url 'update_marshrut_url' pk=polett.id%}"> Редактир</a>
-         <a href="{% url 'detail_marshrut_url' pk=polett.id %}"> детали</a>
-            <a href="{% url 'delete_marshrut_url' pk=polett.id%}"> УДАЛИТЬ!!</a>
+    <h5> {{ polett.user }}</h5>
+    <h5> {{ polett.info }}</h5>
+        <h5> {{ polett.title }}</h5>
     <p></p>
 
     {% endfor %}
