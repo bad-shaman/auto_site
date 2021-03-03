@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>{% block title %}Транспортные задачи{% endblock %}</title>
+  <link href="{% static "css/base.css" %}" rel="stylesheet">
+</head>
+<body>
+  <div id="header">
+        <a href="/" class="logo">Транспортные задачи</a>
+        <a href={% url 'list_poezdka_url' %}>Вывод данных ОСНОВНОГ ОКНА</a>
+        <a href={% url 'add_marshrut' %}>ВВОД МАРШРУТА</a>
+{#        <a href={% url 'list_marshrut_url' %}>Вывод МАРШРУТА</a>#}
+        <a href={% url 'add_vzlet_url' %}>Время взлета</a>
+
+
+
+{#   <ul>#}
+{#        <a href={% url 'list_poezdka_url' %}>        Вывод данных ОСНОВНОГ ОКНА</a>#}
+{#    </ul>#}
+{##}
+{#    <ul>#}
+{#        <a href={% url 'add_vremia_vzleta' %}>        ВЗЛЕТ время </a>#}
+{#    </ul>#}
+{#        <ul>#}
+{#        <a href={% url 'add_vremia_posadki' %}>        ПОСАДКА время </a>#}
+{#    </ul>#}
+
+
+
+
+{##}
+{#        <ul>#}
+{#        <a href={% url 'list_vremia' %}>        ВЫВОД Альтернативное время </a>#}
+{#    </ul>#}
+
+{#      <ul>#}
+{#        <a href={% url 'list_polet' %}>        Вывод данных поездки </a>#}
+{#    </ul>#}
+{##}
+
+{##}
+{#      <ul>#}
+{#               <a href={% url 'add_marshrut_url' %} >!Межрегион маршрут ввод+</a>#}
+{#        </ul>#}
+{##}
+{#       <li>#}
+{#              <a href={% url 'list_marshrut_url' %}> _Вывод данных МАРШРУТА_</a>#}
+{#                рабочий#}
+{#            </a>#}
+{#        </li>#}
+{##}
+{#  <ul>#}
+{#        <a href={% url 'add_vremia_url' %}>        Ввод данных Время </a>-->#}
+{#    </ul>#}
+{##}
+{#   <ul>#}
+{#        <a href={% url 'list_vremia_url' %}>        Вывод данных Время лист</a>}#}
+{#    </ul>#}
+{##}
+{##}
+
+
+
+  </div>
+
+  <div id="content">
+    {% block content %}
+    {% endblock %}
+  </div>
+ 
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      {% block domready %}
+      {% endblock %}
+    });
+  </script>
+</body>
+</html>

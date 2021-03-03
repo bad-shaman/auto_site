@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{%  block content %}
+        <form  method="POST">
+           {% csrf_token %}
+        <h2> Текущий вылет</h2>
+
+            <h3>{{ polet }}</h3> <p></p>
+   <h2> Текущий мрашрут</h2>
+            {% for pol in marshrut %}
+                <h3>{{ pol.punkt_1 }}</h3>
+            {% endfor %}
+    <table>
+{##}
+        {{ form.as_table }}
+{#    {%  with form.empty_form as form %}#}
+{##}
+{#        {% for field in form  %}#}
+{#        {{ pol.visible_fields }}#}
+{#       {{ pol.base_fields }}#}
+{#            {{ field }}#}
+{##}
+{#            <div class="fieldWrapper">#}
+{#            {{ field.errors }}#}
+{#            {{ field.label_tag }}: {{ field }}#}
+{#         </div>#}
+{#        {% endfor %}#}
+{#       {% endwith %}#}
+    </table>
+
+            <input type="submit" value="Отпр. данные времени взлета">
+
+        </form>
+
+
+{%  endblock content %}

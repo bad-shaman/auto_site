@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+# начало контента который будет вставлен в бвзовый /'base.html'/
+{%  block content %}
+        <form  method="POST">
+           {% csrf_token %}
+            <h1>Окно время  взлета </h1>
+    <table>
+
+        {{ form.as_table }}
+    </table>
+
+            <input type="submit" value="Отправить данные времени посадки">
+
+        </form>
+
+
+{%  endblock content %}

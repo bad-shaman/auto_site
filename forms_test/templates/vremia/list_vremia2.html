@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h6>{{ list_context }}</h6>
+    {% for pol in polet_vzlet %}
+  <h5> {{ pol }}</h5>
+
+             <a href="{{  pol.get_absolute_url_2}}" > Редактир+</a>
+
+        <!-- ниже идет обращение к к функции генерации url определннной в модели
+        базы данных 'poezdka' получение дополнительных сведений-->
+        <a href="{{  pol.get_absolute_url}}" class="btn btn-light">Доп сведения+</a>
+
+        <!--удалить запись-->
+        <a href="{{  pol.get_absolute_url_1}}"> УДАЛИТЬ+!!</a>
+        <p></p>
+
+
+        {#     <a href="{% url 'update_vremia' pk=polett.id%}"> Изменить время</a>#}
+{#        <p></p>#}
+{#        <a href="{% url 'list_vremia' pk=polett.id %}"> детали</a>#}
+{#             <p></p>#}
+{#            <a href="{% url 'delete_vremia' pk=polett.id%}"> УДАЛИТЬ запись о времени</a>#}
+{#    <p></p>#}
+
+    {% endfor %}
+
+
+{% endblock content %}

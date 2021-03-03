@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+
+         <h1>Основное окно ввода данных о полете № 2</h1>
+
+     <div class="post">
+    {% for pol in object_list  %}
+
+            <h2 style="color: brown">  Запись № {{ pol.id }}</h2>
+
+            <h2 style="color: blue">{{ pol }} <a href="{{  pol.get_absolute_url_2}}" class="button" > Редактир Полет</a>
+
+            <a href="{{  pol.get_absolute_url_1}}"class="button"> УДАЛИТЬ запись</a>
+{#            <a href="{{  pol.get_absolute_url}}"class="button"> Cведения о маршруте</a>#}
+            </h2>
+
+    {% endfor %}
+        </div>
+
+{% endblock content %}
+        {##}
+{#           <p></p>#}
+{##}
+{##}
+{#            <!-- ниже идет обращение к к функции генерации url определннной в модели#}
+{#            базы данных 'poezdka' получение дополнительных сведений-->#}
+{#            <a href="{{  pol.get_absolute_url}}" class="btn btn-light">Сведения о маршруте</a>#}
+{##}
+{#            <!--удалить запись-->#}
+{##}
+{#            <p></p>#}
+{#        </table>#}
+{#     <a href="{% url 'update_poezdka_url' pk=polett.id%}"> {{ polett }}</a>#}
+{#      <p></p>#}
+{#        <a href="{% url 'delete_poezdka_url' pk=polett.id%}"> УДАЛИТЬ Запись Полета</a>#}
+{#       <p></p>#}
+{#         <a href="{% url 'detail_poezdka_url' pk=polett.id %}"> Показать Маршрут</a>#}
+
+

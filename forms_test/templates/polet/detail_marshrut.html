@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Окно детализации маршрута</h1>
+
+    {% for polet_1 in marshrut %}
+             <h2 style="color: brown">  Запись № {{ polet_1.id }}</h2>
+             <h2 style="color: blue">{{ polet_1 }} <a href="{{  polet_1.get_absolute_url_2}}" class="button" > Редактир Маршрут</a></h2>
+            <a href="{{  polet_1.get_absolute_url_1}}"class="button"> УДАЛИТЬ запись</a>
+              <p></p>
+
+        <a href="{{  polet_1.get_absolute_url}}"class="button"> Cведения о времени+</a>
+
+
+
+    {% endfor %}
+
+
+{% endblock content %}
