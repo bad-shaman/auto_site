@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% if user.is_authenticated %}
+  {% for post in object_list %}
+    <div class="post-entry">
+         <nav class="nav">
+        <h2><a href="">{{ post.title }}</a>cодержание</h2>
+      <p>{{ post.body }}</p>
+        </nav>
+    </div>
+  {% endfor %}
+     {% endif %}
+{% endblock content %}

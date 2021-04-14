@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h6>{{ list_context }}</h6>
+    <h1> Маршрут!!!!!!!!!!!</h1>
+    {% for polett in form %}
+        <h5> {{ polett }}</h5>
+
+{#            <a href="{{  polett.get_absolute_url_2}}" > Редактир+</a>#}
+{#        <!-- ниже идет обращение к к функции генерации url определннной в модели#}
+{#        базы данных 'poezdka' получение дополнительных сведений-->#}
+            <a href="{{  polett.get_absolute_url_zagruzka}}" class="btn btn-light">Доп сведения+</a>
+{##}
+{#        <!--удалить запись-->#}
+{#            <a href="{{  polett.get_absolute_url_1}}"> УДАЛИТЬ+!!</a>#}
+        <p></p>
+    <p></p>
+
+    {% endfor %}
+
+
+{% endblock content %}

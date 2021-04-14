@@ -1,5 +1,6 @@
 from ap_classs import Ap
-
+x1=Ap()
+print(x1.mi_8)
 Ap.set_cls_fild(2,3, 4)
 x=Ap()
 Ap.set_cls_fild(4,5, 6)

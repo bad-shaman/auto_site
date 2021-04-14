@@ -1,0 +1,291 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+    <form method="post" action="">
+    {% csrf_token %}
+                    <h1> Окно ввода загрузки</h1>
+
+                           {% for pol in passasir %}
+                    <td>
+                        <div class="form-group">
+                            <h3>Орган безопасности{{ pol.organ_bezopasnosti|default:"friend" }}</h3>
+                        </div>
+                        <h3>Загружено {{ pol.kol_gruza_zagruzeno }} кг</h3>
+                        <h3>Загружено сотрудников{{ pol.kol_passazirov_zagruzeno }}</h3>
+                    </td>
+                    <p></p>
+                    {% endfor %}
+
+    {{ form.management_form }}
+{#      {{ form.non_form_errors }}#}
+    {% for form1 in form %}
+    {% crispy form1 %}
+    {% endfor %}
+
+{#{% crispy form form.form.helper%}#}
+
+
+{#            {% crispy form %}#}
+{#    {% for form1 in form %}#}
+{#        <ul>#}
+{#            <li>#}
+{#                <div class="form-group col-md-6 mb-0">#}
+{#                    {{ forms.marshrut.errors }}#}
+{#                    {{ form1.marshrut }}#}
+{#                </div>#}
+{#            </li>#}
+{#            <li>#}
+{#                <div class="form-group col-md-6 mb-0">#}
+{#                    {{ form1.organ_bezopasnosti }}#}
+{#                </div>#}
+{#            </li>#}
+{#         <li>#}
+{#             <div class="form-group col-md-6 mb-0">#}
+{#             {{ form1.kol_gruza_zagruzeno }}#}
+{#            </div>#}
+{#         </li>#}
+{#            <div class="form-group col-md-6 mb-0">#}
+{#            <li>{{ form1.kol_passazirov_zagruzeno }}#}
+{#            </div>#}
+{#            </li>#}
+{#        <li>{{ form1.DELETE }}</li>#}
+{#        </ul>#}
+{##}
+{#    {% endfor %}#}
+
+{#    <p><input type="submit" value="Запись в базу"></p>#}
+{#</form>#}
+{##}
+
+
+
+
+
+
+{#    {% crispy example_formset example_formset.form.helper%}#}
+
+{#    <div class="form-group col-md-4 mb-0">#}
+{#      {{ form.as_p }}#}
+{#         <input class='btn btn-primary' type='submit' value='Save'>#}
+{#    <div>#}
+
+
+{% endblock %}
+{##}
+{##}
+{#  {% for hidden in form.hidden_fields %}#}
+{#{{ hidden }}#}
+{#{% endfor %}#}
+{# Include the visible fields #}
+{#{% for field in form.visible_fields %}#}
+{#    <div class="fieldWrapper">#}
+{#        {{ field.errors }}#}
+{#        {{ field.label_tag }} {{ field }}#}
+{#    </div>#}
+{#{% endfor %}#}
+{##}
+{##}
+
+      {#{% for form1 in form %}#}
+{#    {% crispy form1 %}#}
+{#{% endfor %}#}
+
+
+
+{#    {% for form1 in form %}#}
+{#      <div class="form-row">#}
+{#      <div class="form-group col-md-6 mb-0">#}
+{#        {{ form1.marshrut }}#}
+{#      </div>#}
+{#      <div class="form-group col-md-6 mb-0">#}
+{#        {{ form1.organ_bezopasnosti }}#}
+{#      </div>#}
+{#    </div>#}
+{#    {{ form1.kol_gruza_zagruzeno}}#}
+{#    {{ form1.kol_passazirov_zagruzeno }}#}
+{##}
+{#{% endfor %}#}
+{#<div class="custom-control custom-checkbox">#}
+{#  <input type="checkbox" class="custom-control-input" id="customCheck1">#}
+{#  <label class="custom-control-label" for="customCheck1">Check this custom checkbox</label>#}
+{#</div>#}
+{##}
+{##}
+
+
+
+
+
+{#{%  block content %}#}
+{#        <form  method="POST" action="">#}
+{#           {% csrf_token %}#}
+{#        {{ formset.management_form }}#}
+{#    <h1> Окно ввода загрузки</h1>#}
+{##}
+{#                           {% for pol in passasir %}#}
+{#                    <td>#}
+{#                        <div class="form-group">#}
+{#                            <h3>Орган безопасности{{ pol.organ_bezopasnosti|default:"friend" }}</h3>#}
+{#                        </div>#}
+{#                        <h3>Загружено {{ pol.kol_gruza_zagruzeno }} кг</h3>#}
+{#                     <h3>Загружено сотрудников{{ pol.kol_passazirov_zagruzeno }}</h3>#}
+{#</td>#}
+{##}
+{#                {% endfor %}#}
+{#{% load crispy_forms_tags %}#}
+{##}
+{##}
+{#  <form method="post">#}
+{#    {% csrf_token %}#}
+{#    {{ form|crispy }}#}
+{#    <button type="submit" class="btn btn-primary">Sign in</button>#}
+{#      <input class='btn btn-primary' type='submit' value='Save'>#}
+{#  </form>#}
+{##}
+{##}
+{#{%  endblock content %}#}
+{##}
+
+
+
+{#        {% load crispy_forms_tags %}#}
+{#{% crispy form %}#}
+{#    {% for form in formset %}#}
+{#    <tr>#}
+{#      <td>#}
+{#        {% for field in form.hidden_fields %}#}
+{#          {{ field }}#}
+{#        {% endfor %}#}
+{#      </td>#}
+{#      {% for field in form.visible_fields %}#}
+{#        <td>#}
+{#          {% if field.errors.count > 0 %}#}
+{#            <div class="error-list">#}
+{#              {{ field.errors }}#}
+{#            </div>#}
+{#          {% endif %}#}
+{#          <div class="control">{{ field }}</div>#}
+{#        </td>#}
+{#      {% endfor %}#}
+{#    </tr>#}
+{#  {% endfor %}#}
+{##}
+{#    {% crispy book_form book_formhelper %}#}
+{#    <input class='btn btn-primary' type='submit' value='Save'>#}
+{##}
+{#{%  endblock content %}#}
+{##}
+{##}
+
+{#        {{ form }}#}
+{#            <th>#}
+{#    {% for forms in form %}#}
+{##}
+{#    {{forms.non_field_errors}}#}
+{# <td>#}
+{#        <div class="fieldWrapper">#}
+{#    {{ forms.marshrut.errors }}#}
+{#    <label for="{{ forms.marshrut.id_for_label }}">Пункт загрузки:</label>#}
+{#    {{forms.marshrut}}#}
+{#</div>#}
+{#</td>#}
+{#<tr>#}
+{#        <td>#}
+{#        <div class="fieldWrapper">#}
+{#    {{ forms.organ_bezopasnosti.errors }}#}
+{#    <label for="{{ forms.organ_bezopasnosti.id_for_label }}">Преевозимый огран безопасности:</label>#}
+{#    {{ forms.organ_bezopasnosti}}#}
+{#</div>#}
+{#</td>#}
+{#</tr>#}
+{#        <div class="fieldWrapper">#}
+{#    {{ forms.kol_gruza_zagruzeno.errors }}#}
+{#    <label for="{{ form.kol_gruza_zagruzenos.id_for_label }}">Груз (загружен вданной точке):</label>#}
+{#    {{forms.kol_gruza_zagruzeno}}#}
+{#</div>#}
+{#<div class="fieldWrapper">#}
+{#    {{ forms.kol_passazirov_zagruzeno.errors }}#}
+{#    <label for="{{ forms.kol_passazirov_zagruzeno.id_for_label }}">Пассажиры(загружены)</label>#}
+{#    {{forms.kol_passazirov_zagruzeno}}#}
+{#</div>#}
+{#{% endfor %}#}
+{#   </th>#}
+
+{#</table>#}
+{#     </div>#}
+{#            {% for formus in form %}#}
+{#    {{ formus.organ_bezopasnosti }}#}
+{#    {{ formus.kol_gruza_zagruzeno }}#}
+{#    {{ formus.kol_passazirov_zagruzeno }}#}
+{##}
+{#                <li>{{ formus.DELETE }}</li>#}
+{##}
+{##}
+{#    {% endfor %}#}
+{##}
+{##}
+{##}
+{##}
+{##}
+{#            <input type="submit" value="Отпр. данные времени взлета">#}
+{#        </form>#}
+{##}
+{#{%  endblock content %}#}
+
+{#            <table>#}
+{##}
+{#                <tr>#}
+{#                 <h2> Текущий вылет: {{polet_tekush}}</h2>#}
+{#                    <td> <h3> Текущий пункт загрузки: {{ marshrut1 }}</h3></td>#}
+{#                    <td></td>#}
+{#                    <td></td>#}
+{##}
+{#                    {% for pol in marshrut %}#}
+{##}
+{#                     <td>#}
+{#                                   <h2>{{ pol.punkt }}</h2>#}
+{#                                    <h4>{{ pol.get_views_zagruska }}</h4>#}
+{#                    </td>#}
+{#                {% endfor %}#}
+{#            </tr>#}
+{#            </table>#}
+{#    <table>#}
+{##}
+{#                {% for pol in passasir %}#}
+{#                    <td>#}
+{#                        <div class="form-group">#}
+{#                            <h3>Орган безопасности{{ pol.organ_bezopasnosti|default:"friend" }}</h3>#}
+{#                        </div>#}
+{#                        <h3>Загружено {{ pol.kol_gruza_zagruzeno }} кг</h3>#}
+{#                     <h3>Загружено сотрудников{{ pol.kol_passazirov_zagruzeno }}</h3>#}
+{#</td>#}
+{##}
+{#                {% endfor %}#}
+{#                </tr>#}
+{#        {% for forms in form %}#}
+{#{{ forms }}#}
+            {#                               <h3>Маршрут  {{ forms.marshrut }}</h3>#}
+{#             <h3>Орган безопасности {{ forms.organ_bezopasnosti }}</h3>#}
+{#            <h3>Груз {{ forms.kol_gruza_zagruzeno }}</h3>#}
+{#             <h3>Пассажиры {{ forms.kol_passazirov_zagruzeno }}</h3>#}
+{##}
+{#        {% endfor %}#}
+{#        {{ form }}#}
+{#<div>#}
+{#        {% for formuss in form %}#}
+{#        <p> <label class="form-label" for="{{ formuss.id_for_label }}" > {{ formuss.label}}:</label>{{ formuss }}</p>#}
+{##}
+{#    {% endfor %}#}
+
+{#        <input type="submit" value="Отпр. данные времени взлета">#}
+
+        {#{{  form.organ_bezopasnosti.value }}#}
+
+
+
+
+
+
+

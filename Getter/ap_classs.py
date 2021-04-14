@@ -43,13 +43,17 @@ class Ap:
     # вызов функции /set_cls_fild/ производиться по имени класса
     def set_cls_fild(cls, mi8=1, Kam=1, An=2):
         cls.__Mi8setclass = Ap.__typeTest(mi8)# вывводи значение статик функции передав
-        # ей в качестве параметра текущее заначение класса
+        # ей в качестве параметра текущее заначение атрибута класса //
         cls.__Kamasetclass=Kam
         cls.__An26setclass=An
     @staticmethod
     def __typeTest(value):
-        if value> 10:
+        if value> 3:
             massege = "слишком много"
             return massege
         massege="условие выполнено"
+        # if rt > 5:
+        #     massege = "больше 5"
+        #     return massege
+        #massege = "гораздо меньше 5"
         return  massege

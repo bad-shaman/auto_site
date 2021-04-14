@@ -10,11 +10,14 @@
             <h4 style="color: #ff1c17">{{ pol.get_polet_perevozka_model}}
         <h2 style="color: #28ff3c">{{ pol.get_polet_perevozka_model1}}</h2>
          <h2 style="color: #ff11b9">{{ pol.get_polet_perevozka_model2}}</h2>
-
-            <p></p>
+        <h2 > {{ pol.get_polet_zagruzka }}</h2>
+            <nav>
                 <a href="{{  pol.get_absolute_url_2}}" class="button" > Редактир Полет</a>
                 <a href="{{  pol.get_absolute_url_1}}"class="button"> УДАЛИТЬ запись</a>
                 <a href="{{  pol.get_absolute_url}}"class="button"> Cведения о маршруте+</a>
+
+            </nav>
+            <p></p>
 
             <p></p>
 

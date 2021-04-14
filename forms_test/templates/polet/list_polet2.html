@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h6>{{ list_context }}</h6>
+         <h1>Основное окно ввода данных о полете</h1>
+    {% for pol in form %}
+
+        <h3 style="color: #0e01a5">  Запись № {{ pol.id }}</h3>
+        <p></p>
+            <h4 style="color: #0a16ff">{{ pol }}</h4>
+            <h4 style="color: #ff1c17">{{ pol.get_polet_perevozka_model}}
+        <h2 style="color: #28ff3c">{{ pol.get_polet_perevozka_model1}}</h2>
+         <h2 style="color: #ff11b9">{{ pol.get_polet_perevozka_model2}}</h2>
+            <nav>
+
+                <a href="{{  pol.get_absolute_url_3}}"class="button"> Cведения о маршруте+</a>
+
+            </nav>
+            <p></p>
+
+            <p></p>
+
+        {% endfor %}
+
+{% endblock content %}
+
+{#                {% if marshrut %}#}
+{#                    <h3> точки маршрута</h3>{{ marshrut }}#}
+{#                    {% else %}#}
+{#                        <h3> Нет маршрута!!</h3>#}
+{#                {% endif %}                #}

@@ -1,0 +1,12 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+  <div class="post-entry">
+    <h2>{{ object.title|center:"100" }}</h2>
+    <p>{{ object.body|center:"100" }}</p>
+  </div>
+
+
+{% endblock content %}

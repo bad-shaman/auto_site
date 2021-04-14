@@ -1,15 +1,45 @@
 {% extends 'base.html' %}
-{%  block content %}
-        <form  method="POST">
-           {% csrf_token %}
-    <table>
+{% block content %}
+    <form method="POST">
+        {% csrf_token %}
+            <table>
+        {#    <h> окно ввода данных о полете </h>#}
+                {{ form.as_table }}
+        {#        {% for forms in form %}#}
+        {##}
+        {#            {{ forms}}#}
+        {#        {% endfor %}#}
+        {#      #}
+        {#     #}
+        {#   #}
+        {#   #}
+            </table>
+        {#<div class="fildss">#}
+        {#    {{ form.vremia.errors }}#}
+        {#    <label for="{{ form.vremia}}"> время</label>#}
+        {#    {{ form.vremia }}#}
+        {##}
+        {#</div>#}
 
-        {{ form.as_table }}
-    </table>
+{#        {% for field in form %}#}
+{#            <div class="fieldWrapper">#}
+{#                {{ field.errors }}#}
+{#                {{ field.label_tag }} {{ field }}#}
+{#                {% if field.help_text %}#}
+{#                    <p class="help">{{ field.help_text|safe }}</p>#}
+{#                {% endif %}#}
+{#                {% if not field %}#}
+{#                    <h>222</h>#}
+                    {#                    field=100#}
+{##}
+{#                {% endif %}#}
+{#            </div>#}
+{#        {% endfor %}#}
 
-            <input type="submit" value="Отправить данные++">
 
-        </form>
+        <input type="submit" value="Отправить данные++">
+
+    </form>
 
 
-{%  endblock content %}
+{% endblock content %}

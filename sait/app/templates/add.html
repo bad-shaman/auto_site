@@ -1,0 +1,20 @@
+{%  block content %}
+        <form  method="POST">
+           {% csrf_token %}
+        <h2> Добавить сообщение </h2>
+{##}
+{#            <h3>{{ post }}</h3> <p></p>#}
+{#   <h2> Текущий чат</h2>#}
+{#            {% for pol in post %}#}
+{#                <h3>{{ pol }}</h3>#}
+{#            {% endfor %}#}
+    <table>
+   {{ form.as_table }}
+    </table>
+
+            <input type="submit" value="Отпр. данные времени взлета">
+
+        </form>
+
+
+{%  endblock content %}

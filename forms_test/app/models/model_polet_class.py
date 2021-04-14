@@ -41,9 +41,11 @@ class Polet_model(models.Model):
                                         choices=zadaza)
     obshi_nalet = models.TimeField(verbose_name="Общий налет")
     kol_posadok = models.IntegerField(verbose_name="Количество полетов")
+    toplivo=models.FloatField(verbose_name="Топливо затраченное на выполнение задачи")
 
     class Meta:
         abstract = True  # абатрактный класс, в базу не заноситься используется в качестве родителя
+
 
 class Polet_perevozka_model(Polet_model, models.Model):
 
@@ -66,8 +68,14 @@ class Polet_perevozka_model(Polet_model, models.Model):
 
     def get_absolute_url_2(self):
         return reverse('update_polet', kwargs={'pk': self.id})
+# для дополнительного раздела  ввода данных по загрузке разгрузке
+    def get_absolute_url_3(self):
+        return reverse('detail_polet_2', kwargs={'pk': self.id})
+
+
 
     # функция проверки целосности (соответствия маршрута) и
+
     def get_polet_perevozka_model(self):
         ddd = Marshrut_model.objects.filter(polet_id=self.id).count()  # подсчитываем количество
         # записей в таблице маршрута по полю /polet_id/ равной текущему /id/ экземплярf
@@ -109,6 +117,7 @@ class Polet_perevozka_model(Polet_model, models.Model):
 
         return message
 
+    # функция для вывода наличия времени посадки в базе и соответсвия маршруту
     def get_polet_perevozka_model2(self):
         ddd = Marshrut_model.objects.filter(polet_id=self.id)  # подсчитываем количество
         # элементов маршрута соответствующей текущей запсис полета
@@ -129,6 +138,35 @@ class Polet_perevozka_model(Polet_model, models.Model):
             message = "Нарушена целосность посадки, количество -" + str(nnn) + " введено -" + str(polet.kol_posadok)
 
         return message
+
+        # функция для вывода наличия времени взлета в базе и соответсвия маршруту
+
+    def get_polet_zagruzka(self):
+        ddd = Marshrut_model.objects.filter(polet_id=self.id)  # считываем количество
+        # элементов маршрута соответствующей текущей запсис полета
+
+        polet = Polet_perevozka_model.objects.get(id=self.id)
+
+        add = []
+        for ss in ddd:  # перебираем отобранный список мрашрута
+            add.append(ss.id)  # айди каждой записи добавляем в созданный список /add /
+
+        nnn = Model_zagruzka_klass.objects.filter(marshrut_id__in=add).count()  # количесто
+        # элементов загрузки  в соответствующих точкам маршрута
+
+
+        if nnn == 0:  # если фактическое количество элементов взлета
+                # равно введенным значениям то выводим сообщения
+            message = "Загрузка отсутствует"
+
+        else:
+            message = "Загрузка произведена в " + str(nnn) + " точках  маршрута"
+
+        return message
+
+
+
+
 
 
 
@@ -183,14 +221,13 @@ class Polet_perevozka_model(Polet_model, models.Model):
                                                                                                self.zadaza_shastnaia)
 
     # функция записи данных моделив две разные базы данных
-    # функция записи данных моделив две разные базы данных
+
     def save(self, *args, **kwargs):  # ALL the signature
+
 
         if not self.id:
             nomer = 121
             self.id = gen_id(nomer, Polet_perevozka_model)
-            print(gen_id(nomer, Polet_perevozka_model), "Результат функции")
-
         super().save(*args, **kwargs)
 
     class Meta:
@@ -216,7 +253,7 @@ class Polet_perevozka_model(Polet_model, models.Model):
 class Marshrut_model(models.Model):
     polet = models.ForeignKey(Polet_perevozka_model, related_name='marshrut',
                               on_delete=models.CASCADE)
-    punkt_1 = models.CharField(max_length=100, blank=True, verbose_name="Пункт взлета/посадки ")
+    punkt_1 = models.CharField(max_length=100, verbose_name="Пункт взлета/посадки ")
     marshrut_is_save = models.NullBooleanField(blank=True)
 
     class Meta:
@@ -236,6 +273,22 @@ class Marshrut_model(models.Model):
     def get_absolute_url(self):
         return reverse('detail_marshrut_url', kwargs={'pk': self.id})
 
+    # def get_absolute_url_posadka(self):
+    #     return reverse('detail_marshrut_url_posadka', kwargs={'pk': self.id})
+
+    # def get_absolute_url_vzlet(self):
+    #     return reverse('detail_marshrut_vzlet', kwargs={'pk': self.id})
+
+    def get_absolute_url_posadka(self):
+        return reverse('detail_marshrut_posadka', kwargs={'pk': self.id})
+
+    def get_absolute_url_zagruzka1(self):
+        return reverse('detail_marshrut_zagruzka1', kwargs={'pk': self.id})
+    def get_absolute_url_vigruzka1(self):
+        return reverse('detail_marshrut_vigruzka1', kwargs={'pk': self.id})
+
+
+
     # функкция для отображения удаления в шаблоне 'polet_list.html' для этой модели
     def get_absolute_url_1(self):
         return reverse('delete_marshrut_url', kwargs={'pk': self.id})
@@ -245,8 +298,22 @@ class Marshrut_model(models.Model):
     def get_absolute_url_2(self):
         return reverse('update_marshrut_url', kwargs={'pk': self.id})
 
+
+    def get_absolute_url_zagruzka(self):
+        return reverse('detail_marshrut_zagruzka', kwargs={'pk': self.id})
+    def get_absolute_url_vigruzka(self):
+        return reverse('detail_marshrut_vigruzka', kwargs={'pk': self.id})
+
+
+
+    # def get_zagruzka(self):
+    #     ddd = Marshrut_model.objects.filter(polet_id=self.id)  # подсчитываем количество
+    #     # элементов маршрута соответствующей текущей запсис полета
+    #     return ddd
+
+
     def __str__(self):
-        return 'Пункт маршрута - {0}'.format(self.punkt_1)
+        return 'Пункт - {0}'.format(self.punkt_1)
 
     def save(self, *args, **kwargs):  # ALL the signature
 
@@ -362,14 +429,63 @@ class Model_vremia_posadki_class(models.Model):
     def get_absolute_url_2(self):
         return reverse('update_vremia_posadki', kwargs={'pk': self.id})
 
+
+class PoputnoOrgani(models.Model):
+    polet = models.ForeignKey(Polet_perevozka_model,
+                              on_delete=models.CASCADE)
+    organ_bezopasnosti = models.CharField(max_length=60, default='6 OAO',
+                                          verbose_name="Все орган безопасности безопсопасноси которые перевозяться",
+                                          choices=organ)
+
+    # функция записи данных моделив две разные базы данных
+
+    def save(self, *args, **kwargs):  # ALL the signature
+        if not self.id:
+            nomer = 121
+            self.id = gen_id(nomer, PoputnoOrgani)
+
+            # self.organ_bezopasnosti=self.polet.organ_bezopasnosti
+        super().save(*args, **kwargs)
+
+
+    class Meta:
+        # параметр для изменения параметров  базы
+        # данных
+        # managed = True
+
+        db_table = 'Перевезенные ОБ'
+        # отображение в названиe внутри в таблице админки
+        verbose_name = 'Статус перевезенных'
+        # отображение названия таблицы админки на главной сранице
+        verbose_name_plural = 'СВЕДЕНИЯ о ОБ перевезенных'
+
+        # определяет по каким полям будет осуществляться сортировка
+        ordering = ['id']
+
+    def get_absolute_url(self):
+        return reverse('detail_perevezeno_url', kwargs={'pk': self.id})
+    # функкция для отображения удаления в шаблоне 'polet_list.html' для этой модели
+    def get_absolute_url_1(self):
+        return reverse('delete_perevezeno_url', kwargs={'pk': self.id})
+
+
+    def get_absolute_url_2(self):
+        return reverse('update_perevezeno_url', kwargs={'pk': self.id})
+
+    def __str__(self):
+        return 'Орган без - {0}'.format(self.organ_bezopasnosti)
+
+
+
+
 ''' Класс модели загрузки полета'''
 class Model_zagruzka_klass(models.Model):
 
 
     marshrut = models.ForeignKey(Marshrut_model, on_delete=models.CASCADE)
-    organ_bezopasnosti = models.CharField(max_length=60, default=' ДВКР',
-                                          verbose_name="Орган безопасности ",
-                                          choices=organ)
+    organ_bezopasnosti=models.ForeignKey(PoputnoOrgani, on_delete=models.CASCADE, verbose_name="Орган бнзопасности")
+    # organ_bezopasnosti = models.CharField(max_length=60, default=' ДВКР',
+    #                                       verbose_name="Орган безопасности ")#choices=organ
 
     kol_gruza_zagruzeno = models.IntegerField(verbose_name="Количество гуза загрузили (кг.)")
     kol_passazirov_zagruzeno = models.IntegerField(verbose_name="Количество пассажиров загрузили")
@@ -416,11 +532,10 @@ class Model_vigruzka_klass(models.Model):
     marshrut = models.ForeignKey(Marshrut_model, on_delete=models.CASCADE)
     organ_bezopasnosti = models.CharField(max_length=60, default=' ДВКР',
                                           verbose_name="Орган безопасности в интересах "
-                                                       "которого расходуется лктный ресурс",
-                                          choices=organ)
+                                                       "которого расходуется лктный ресурс")
     kol_gruza_vigruzeno = models.IntegerField(verbose_name="Количество гуза выгрузили (кг.)")
     kol_passazirov_vigruzeno = models.IntegerField(verbose_name="Количество пассажиров высадили")
-    vigruzka_is_save = models.NullBooleanField(blank=True)
+    vigruzka_is_save = models.NullBooleanField(default=False)
     def __str__(self):
         # r(ss.vremia_posadki) + '' + str(ss.id + str(   self.organ_bezopasnosti))
         return "%s" % self.marshrut.punkt_1
@@ -430,7 +545,7 @@ class Model_vigruzka_klass(models.Model):
         if not self.id:
             nomer = 121
             self.id = gen_id(nomer, Model_vigruzka_klass)
-        vigruzka_is_save = models.NullBooleanField(blank=True)
+        self.vigruzka_is_save = True
         super().save(*args, **kwargs)
 
     class Meta:
@@ -456,3 +571,52 @@ class Model_vigruzka_klass(models.Model):
 
     def get_absolute_url_2(self):
         return reverse('update_vigruzka', kwargs={'pk': self.id})
+
+
+
+#
+# class Model_TOB(models.Model):
+#
+#     marshrut = models.ForeignKey(Marshrut_model, on_delete=models.CASCADE)
+#     organ_bezopasnosti = models.CharField(max_length=60, default=' ДВКР',
+#                                           verbose_name="Орган безопасности в интересах "
+#                                                        "которого расходуется лктный ресурс",
+#                                           choices=organ)
+#     kol_gruza_vigruzeno = models.IntegerField(verbose_name="Количество гуза выгрузили (кг.)")
+#     kol_passazirov_vigruzeno = models.IntegerField(verbose_name="Количество пассажиров высадили")
+#     vigruzka_is_save = models.NullBooleanField(blank=True)
+#     def __str__(self):
+#         # r(ss.vremia_posadki) + '' + str(ss.id + str(   self.organ_bezopasnosti))
+#         return "%s" % self.marshrut.punkt_1
+#
+#     def save(self, *args, **kwargs):  # ALL the signature
+#
+#         if not self.id:
+#             nomer = 121
+#             self.id = gen_id(nomer, Model_vigruzka_klass)
+#         vigruzka_is_save = models.NullBooleanField(blank=True)
+#         super().save(*args, **kwargs)
+#
+#     class Meta:
+#         # параметр для изменения параметров  базы
+#         # данных
+#         managed = True
+#         db_table = 'Выгрузка'
+#         # отображение в названиe внутри в таблице админки
+#         verbose_name = 'Статус выгрузки'
+#         # отображение названия таблицы админки на главной сранице
+#         verbose_name_plural = 'СВЕДЕНИЯ ОБЩИЕ, выгрузке'
+#         # определяет по каким полям будет осуществляться сортировка
+#         ordering = ['id']
+#
+#     def get_absolute_url(self):
+#         return reverse('detail_vigruzka', kwargs={'pk': self.id})
+#
+#     # функкция для отображения удаления в шаблоне 'polet_list.html' для этой модели
+#     def get_absolute_url_1(self):
+#         return reverse('delete_vigruzka', kwargs={'pk': self.id})
+#
+#         # функкция для отображения изменения в шаблоне 'polet_list.html' для этой модели
+#
+#     def get_absolute_url_2(self):
+#         return reverse('update_vigruzka', kwargs={'pk': self.id})

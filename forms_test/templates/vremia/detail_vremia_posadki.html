@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h6>{{ list_context }}</h6>
+    <h1>Окно детализации времени посадки</h1>
+    {% for polet in vzlet %}
+        <p></p>
+        <h3> времени {{ polet.id }}</h3>
+
+        <h2 style="color: blue">{{ polet }} <a href="{{  polet.get_absolute_url_2}}" class="button" > Редактир Полет</a>}</h2>
+
+        <p></p>
+    {% endfor %}
+
+
+{% endblock content %}

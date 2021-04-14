@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{%  block content %}
+        <form  method="POST">
+           {% csrf_token %}
+
+
+            <h3>{{ polet }}</h3> <p></p>
+   <h2> Текущий мрашрут</h2>
+             <table>
+                <tr>
+
+                    {% for pol in marshrut %}
+                     <td>
+                        <h3>{{ pol.punkt }}</h3>
+                    </td>
+                    {% endfor %}
+                </tr>
+    <table>
+
+        {{ form.as_table }}
+
+    </table>
+
+            <input type="submit" value="Отпр. данные времени взлета">
+
+        </form>
+
+
+{%  endblock content %}

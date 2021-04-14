@@ -1,14 +1,17 @@
-from django.urls import reverse
+
+from django.http import HttpResponseRedirect
+
 from django.views.generic import ListView, UpdateView
 from django.views.generic import CreateView, DeleteView, DetailView
 from django.forms import modelformset_factory
-from django.shortcuts import redirect
+from django.shortcuts import redirect, reverse
 from django.contrib import messages
 
 from app.models.model_polet_class import Marshrut_model, Polet_perevozka_model
 from app.models.model_polet_class import ModelVremiaVzleta, Model_vremia_posadki_class
 from app.forms.form_vremia import FormVremiaViezdaclass, FormVremiaPosadki
 from app.id_funkzia import kol_polet
+from app.id_funkzia import id_polet_tekushi, id_polet_zagruzka
 
 '''Модуль для добавления времени взлета '''
 class AddVremiaVzleta(CreateView):
@@ -25,9 +28,11 @@ class AddVremiaVzleta(CreateView):
     ''' метод гет для начального отображения окна (пустого)'''
     def get(self, request, *args, **kwargs):# передаем в функцию
 
+        #nn = self.kwargs['pk']  # текущее значение id (Маршрута)
+
         # экземпляра класса реквест (данные содержащиеся в запросе)
         # и неопределнное количестов именнованных позиционных параметров
-        id_poezka, zl,  init = kol_polet(Polet_perevozka_model, Marshrut_model)  # ПОЛЬЗОВАТЕЛЬСКАЯ
+        id_poezka, zl,  init, kol_tob = kol_polet(Polet_perevozka_model, Marshrut_model)  # ПОЛЬЗОВАТЕЛЬСКАЯ
         # ФУНКЦИЯ /id_poezka/ айди последней записи базы /Polet_perevozka_model/,
         # /zl/ количество полетов
         # /init/ список точек маршрута (элементы для инициализации начальных значений
@@ -118,6 +123,24 @@ class VzletDetail(DetailView):
         context = super().get_context_data(**kwargs)
         context['postss'] = Polet_perevozka_model.objects.all()
         return context
+class PosadkaDetail(DetailView):
+
+    # подключаем модель к базе данных
+    model = Model_vremia_posadki_class
+    queryset = Model_vremia_posadki_class.objects.all()  # атрибут класса для фильтрации
+    template_name = 'vremia/detail_vremia_vzleta.html'
+
+    def guery_set(self):
+        return self.request.GET.get('pk')
+
+    # передает в шаблон объект posts которому моежт присвоен результат
+    # фильтра любой таблицы (как доуточнение)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['postss'] = Polet_perevozka_model.objects.all()
+        return context
+
 
 # класс для редактирования записи в аблице
 class VzletUpdate(UpdateView):
@@ -129,8 +152,20 @@ class VzletUpdate(UpdateView):
     # осуществляеться переход по ИМЕННОВАННОМУ идентификтору URL
     # сопоставленного пути в  url_polet.py (реверс , 'list_polet'
     # первращается в полный путь)
+    # def get_success_url(self):
+    #     nn = self.kwargs['pk']  # текущее значение id (Маршрута)
+    #     print(nn,"___ взлет")
+    #     id_tekushi = id_polet_tekushi(nn, Marshrut_model)  # передаем функци
+    #     vv=reverse('detail_polet', args=[id_tekushi])
+    #     print(id_tekushi, "&&&&&&&&&&&&&&&", vv)
+    #     return reverse('detail_polet', args=[id_tekushi])
+
     def get_success_url(self):
-        return reverse('list_marshrut_url')
+
+        nn = self.kwargs['pk']  # текущее значение id (Маршрута)
+        id_tekushi=id_polet_zagruzka(nn, ModelVremiaVzleta, Marshrut_model)
+        return reverse('detail_polet', args=[id_tekushi])
+
 
 # класс удаления записи, осущетсвляеться через polet_list.html
 class VzletDelete(DeleteView):
@@ -162,11 +197,14 @@ class AddVremiaPosadki(CreateView):
 
         # экземпляра класса реквест (данные содержащиеся в запросе)
         # и неопределнное количестов именнованных позиционных параметров
-        id_poezka, zl,  init = kol_polet(Polet_perevozka_model, Marshrut_model)  # ПОЛЬЗОВАТЕЛЬСКАЯ
+        id_poezka, zl,  init, kol_tob = kol_polet(Polet_perevozka_model, Marshrut_model)  # ПОЛЬЗОВАТЕЛЬСКАЯ
         # ФУНКЦИЯ /id_poezka/ айди последней записи базы /Polet_perevozka_model/,
         # /zl/ количество полетов
         # /init/ список точек маршрута
 
+        # nn = self.kwargs['pk']  # текущее значение id (Маршрута)
+        #
+        # print(nn, 'текущее значение id (Маршрута)')
         """cоздаем экземпляр /modelformset_factory/ передаем в качестве параметров 
         модель базы данных, extra - сколько раз повторить элемент формы,/can_delete=True/ - элемент
         для отображения в форме пункта /удалить/, exclude - какие поля исключить"""
@@ -187,6 +225,8 @@ class AddVremiaPosadki(CreateView):
                                             #initial = [{'marshrut': "iiiii"}]
 
         # cоздаем экземпляр класса повторяющейся формы
+        # nn = self.kwargs['pk']  # текущее значение id (Маршрута)
+
         form_set = modelformset_factory(Model_vremia_posadki_class,
                                          can_delete=True, exclude=("vremia_posadki_is_save",))
 
@@ -196,7 +236,10 @@ class AddVremiaPosadki(CreateView):
             # тоесть форма валидна то записываем форму
             self.formset.save()
             messages.api.add_message(request, messages.SUCCESS, "List of categories successfully changed")
-            return redirect("add_zagruzka_url") # перенаправляем после успеха на нужный url
+
+
+            return redirect('list_poezdka_url')
+            #return HttpResponseRedirect(reverse('detail_polet',args=(nn,))) # перенаправляем после успеха на нужный url
             # по имени указанному в файле url
         else: # если валидация не прошла выводи ошибку и с ранее введенными параметрами
             # снова отображаем форму
@@ -217,17 +260,23 @@ class AddVremiaPosadki(CreateView):
         return context
 # класс для редактирования записи в аблице
 
+
 class PosadkaUpdate(UpdateView):
 
     model = Model_vremia_posadki_class
     form_class = FormVremiaPosadki
-    template_name = 'vremia/update_vremia_vzleta.html'
+    template_name = 'vremia/update_vremia_vzleta2.html'
 
     # осуществляеться переход по ИМЕННОВАННОМУ идентификтору URL
     # сопоставленного пути в  url_polet.py (реверс , 'list_polet'
     # первращается в полный путь)
+
     def get_success_url(self):
-        return reverse('list_marshrut_url')
+
+        nn = self.kwargs['pk']  # текущее значение id (Маршрута)
+        id_tekushi=id_polet_zagruzka(nn, Model_vremia_posadki_class, Marshrut_model)
+        return reverse('detail_polet', args=[id_tekushi])
+
 
 # класс удаления записи, осущетсвляеться через polet_list.html
 class PosadkaDelete(DeleteView):
@@ -239,13 +288,13 @@ class PosadkaDelete(DeleteView):
 
     def get_success_url(self):
         return reverse('list_marshrut_url')
-# class Posadka(DetailView):
-#
-#     # подключаем модель к базе данных
-#     model = Model_vremia_posadki_class
-#     queryset = Model_vremia_posadki_class.objects.all()  # атрибут класса для фильтрации
-#     template_name = 'vremia/detail_vremia_vzleta.html'
-#
-#     def guery_set(self):
-#         return self.request.GET.get('pk')
+class Posadka(DetailView):
+
+    # подключаем модель к базе данных
+    model = Model_vremia_posadki_class
+    queryset = Model_vremia_posadki_class.objects.all()  # атрибут класса для фильтрации
+    template_name = 'vremia/detail_vremia_vzleta.html'
+
+    def guery_set(self):
+        return self.request.GET.get('pk')
 #

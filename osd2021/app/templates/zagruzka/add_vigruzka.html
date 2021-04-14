@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{%  block content %}
+        <form  method="POST">
+           {% csrf_token %}
+              <h2> Окно ввода выгрузки</h2>
+            <table>
+
+                <tr>
+                 <h3> Текущий вылет: {{polet_tekush}}</h3>
+                    <td> <h3> Текущий пункт загрузки: {{ marshrut1 }}</h3></td>
+
+                    <td></td>
+
+                    <td></td>
+
+            </tr>
+            </table>
+    <table>
+
+                {% for pol in passasir %}
+                    <td>
+                    <h3>Орган безопасности{{ pol.organ_bezopasnosti }}</h3>
+                    <h3>Выгружено{{ pol.kol_gruza_vigruzeno }} кг</h3>
+                     <h3>Выгруженосотрудников{{ pol.kol_passazirov_vigruzeno }}</h3>
+</td>
+                 {% endfor %}
+                </tr>
+        {{ form.as_table }}
+
+{#        {{ passasir }}#}
+                <tr>
+
+
+{#    passasir#}
+
+    </table>
+
+            <input type="submit" value="Отпр. данные времени взлета">
+
+        </form>
+
+
+{%  endblock content %}

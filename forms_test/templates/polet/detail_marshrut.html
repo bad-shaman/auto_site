@@ -1,19 +1,52 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <h1>Окно детализации маршрута</h1>
+  <h1>Окно детализации маршрута+ № 2 </h1>
 
-    {% for polet_1 in marshrut %}
-             <h2 style="color: brown">  Запись № {{ polet_1.id }}</h2>
-             <h2 style="color: blue">{{ polet_1 }} <a href="{{  polet_1.get_absolute_url_2}}" class="button" > Редактир Маршрут</a></h2>
-            <a href="{{  polet_1.get_absolute_url_1}}"class="button"> УДАЛИТЬ запись</a>
-              <p></p>
-
-        <a href="{{  polet_1.get_absolute_url}}"class="button"> Cведения о времени+</a>
+{#    <div class="child">#}
+ <table>
+    <tr>
+     {% for polet_1 in marshrut %}
 
 
+{#             <h2>  Запись № {{ polet_1.id }} #}
+    <div id="marshrut">
+        <td>
+{#            <h2>{{ polet_1 }}#}
+            </h2>   <a href="{{  polet_1.get_absolute_url_2}}" class="breadcrumbs" > {{ polet_1 }}</a></h2>
+            <p></p>
+            {% if  polet_1.get_absolute_url  %}
 
+                <a href="{{  polet_1.get_absolute_url}}"class="button"> Время/взлет</a>
+            {% endif %}
+            <p></p>
+            <a href="{{  polet_1.get_absolute_url_posadka}}"class="button"> Время/посадка</a>
+            <p></p>
+            <a href="{{  polet_1.get_absolute_url_zagruzka}}"class="button"> Загрузка/  Изменить</a>
+            <p></p>
+            <a href="{{  polet_1.get_absolute_url_vigruzka}}"class="button"> Выгрузка</a>
+
+
+        </td>
+{##}
+{#            <p></p>#}
+
+{#        <p></p>#}
+{#                    <a href="{{  polet_1.get_absolute_url_1}}"class="button"> УДАЛИТЬ запись</a>#}
+{##}
+{##}
+{##}
+{#            <p></p>#}
+
+{#        <p></p>#}
+
+
+
+   </div>
     {% endfor %}
+
+  </tr>
+ </table>
 
 
 {% endblock content %}

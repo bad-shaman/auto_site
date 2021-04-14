@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Окно изменения (маршрута,времени, загрузки) </h1>
+
+{#    <div class="child">#}
+ <table>
+    <tr>
+     {% for polet_1 in marshrut %}
+
+    <div id="marshrut">
+        <td>
+
+{#                из таблицы маршрута вызываем метод /get_update_marshrut_url/ для#}
+{#            редактирования точек маршрута#}
+                    <a href="{{  polet_1.get_update_marshrut_url}}" class="breadcrumbs" > {{ polet_1 }}</a>
+                <p></p>
+
+{#            из таблицы маршрута используя текущий ади в качества аргумента вызываем из модели #}
+{#            маршрута метод для перехода на старницу редактирования времени взлета#}
+                    <a href="{{  polet_1.get_detail_marshrut_vzlet_url}}"class="button"> Время/взлет</a>
+
+                <p></p>
+
+                    <a href="{{  polet_1.get_detail_marshrut_posadka_url}}"class="button"> Посадка+</a>
+                <p></p>
+
+                     <a href="{{  polet_1.get_detail_vigruzka_url}}"class="button"> Загрузка</a>
+                <p></p>
+{#                {% if not  marshrut.last%}#}
+                    <a href="{{  polet_1.get_detail_zagruzka_url}}"class="button"> Выгрузка</a>
+                        {{ marshrut.last}}
+{#                <p></p>#}
+{#                {% endif  %}#}
+
+        </td>
+
+   </div>
+    {% endfor %}
+
+  </tr>
+ </table>
+
+
+{% endblock content %}

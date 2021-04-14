@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Главная</title>
+  </head>
+  <body>
+    {% if user.is_authenticated %}
+      Привет, {{ user.username }}!
+
+        <br>
+      <a href="base.html">Выход</a>
+    {% else %}
+      <a href="/login">Вход</a>
+      <br>
+      <a href="/register">Регистрация</a>
+    {% endif %}
+  </body>
+</html>

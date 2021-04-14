@@ -1,0 +1,36 @@
+ /*к главному окну*/
+.nav{
+    /*размер шрифта*/
+    font-size: 14px;
+    font-weight: 700;
+    color: #ae9e17;
+    text-transform: uppercase;
+    position: center;
+    top: auto;
+    left: auto;
+    right: auto;
+
+}
+.nav{
+    color: #ff3728;
+    text-transform: full-width;
+    text-decoration: #ad1118;
+    position: relative;
+    transition: color .2s linear;
+}
+.nav_link:hover {
+    color: #ae2995;
+}
+/*создание линии*/
+ .nav_link:after {
+    /*линия*/
+    content: "";
+    display: block;
+    width: 100%;
+    height: 8px;
+    background-color: #333333;
+     position: absolute;
+     top: 100%;
+     left: 0;
+     z-index: 1;
+}

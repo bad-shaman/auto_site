@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Окно детализации маршрута и ввода данных о загрузке /разгрузке/ </h1>
+
+{#    <div class="child">#}
+ <table>
+    <tr>
+
+        {% for zagr in  zagruzka%}
+            {{ zagr.kol_gruza_zagruzeno}}
+
+        {% endfor %}
+        {% for polet_1 in marshrut %}
+
+
+{#             <h2>  Запись № {{ polet_1.id }} #}
+    <div id="marshrut">
+        <td>
+{#            <h2>{{ polet_1 }}#}
+            </h2>   <a href="{{  polet_1.get_absolute_url_2}}" class="breadcrumbs" > {{ polet_1 }}</a></h2>
+            <p></p>
+{#            <a> {{  polet_1. get_marshrut_zagruska}}</a>#}
+
+            <p></p>
+            <a href="{{  polet_1.get_add_zagruzka_url}}"class="button"> Загрузка</a>
+            <p></p>
+            <a href="{{  polet_1.get_add_vigruzka_url}}"class="button"> Выгрузка</a>
+
+
+        </td>
+
+
+        </div>
+    {% endfor %}
+
+  </tr>
+ </table>
+
+
+{% endblock content %}

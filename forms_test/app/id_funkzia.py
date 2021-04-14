@@ -1,4 +1,4 @@
-
+#from app.models.model_polet_class import Marshrut_model
 # Функция генерации пользовательского ID
 def gen_id(nomer,obj_model):
     # считывем последнее (не текущее) значение поля
@@ -62,6 +62,8 @@ def kol_polet(obj_model_tekush, obj_model_marshrut):  # в качестве вх
     '''начало блока  добавление в словарь начальных значений поля полет для таблицы маршрут'''
     #def add_install(zl):  # функция создает список к с начальными значениями
         # поля /polet/ оно равно последнему элементу в таблице /Polet_perevozka_model/
+    kov_tob=last.kol_poputo_organov
+    print(kov_tob,"^^^^^^^^^^^^^^^^^^")
     initiall = []
     for number in range(zl):
         dfff = {'polet': obj_model.objects.last()}
@@ -76,6 +78,106 @@ def kol_polet(obj_model_tekush, obj_model_marshrut):  # в качестве вх
         marshrut_temp={'marshrut': tut} # словарь
         initiall_marshrut.append(marshrut_temp) # добавляем в список словарь с
         # элементами маршрута
-    return id_poezka, zl, initiall_marshrut  # выходные данные количество полетов и id последней
-    # записи базы данных, /initiall_marshrut/ - словарь который потом будет добавлен в форму
+    return id_poezka, zl, initiall_marshrut, kov_tob  # выходные данные количество полетов и id последней
+    # записи базы данных, /initiall_marshrut/ - словарь элементов маршрута который потом будет добавлен в форму
+    # для инициализации начальных значений
+
+
+# данная функеция в автоматическом режиме в окне загрузка проставляет список органов безопасности
+# загрузаемых /разгружаемых/ в текщей точке маршрута
+# в качестве входных данных ипользуеться
+# модель базы данных полёта, маршрута и списка перевозимых органов безопасности
+# id_tekush текущее айди точки маршрута
+def kol_polet_zagruzka(id_tekush, Marshrut_model, Polet_model, PoputnoOrgani):
+    ''' Функция установки начальных значений поля organ_bezopasnosti в окне загрузка'''
+
+
+    marshrut_tekush = Marshrut_model.objects.get(id=id_tekush) # запись текущего значения точки маршрута
+    id_polet=marshrut_tekush.polet_id # определяем айди главной записи модели полета
+    polet_tekush=Polet_model.objects.get(id=id_polet) #определяем текущую запись модели полета
+    kol_poputno_tekushie=polet_tekush.kol_poputo_organov # определяем количество попутчиков для текущей записи
+    #iterazi_1=Marshrut_model.objects.filter(polet_id=id_polet).count() # количество точек маршрута
+    initiall = [] # пустой список
+    tob_spisok_tekushi=PoputnoOrgani.objects.filter(polet_id=id_polet) # текущий cписок органов
+    # безопасности (свзанных с текущей записью модели полет)
+    initiall_spisok_tob = []
+    for tut in tob_spisok_tekushi:      # цикл по текущему кверизету органов безопасности
+        initiall_spisok_tob.append(tut)  # добавляем в список пошагово органы безопасности
+    i = 0 # проход по списку начиаем с нулевого элемента
+    for number in range(kol_poputno_tekushie): # итерация по списку количеству перевезенных
+        # органов без.
+        dfff = {'marshrut': Marshrut_model.objects.get(id=id_tekush), 'organ_bezopasnosti': initiall_spisok_tob[i]}
+        # создаем элемент словаря и добавляем в него текущее значение маршрута и списка органов безопасности
+        i = i+1 # итерация для перебора по списку органов безопасности
+        initiall.append(dfff)# добавляем в список сформированный элемент словаря
+    return  initiall, kol_poputno_tekushie  # выходные данные словарь /initiall/ с начальными
+    # значениями маршрута и списка органов безопасности для окна загрузки выгрузки
+    # /kol_poputno_tekushie/ количетво органов безопасности перевезенные
+
+
+# функция для определения айди текущего значения пример /detail_polet/1212//
+def id_polet_zagruzka(id_tekush, Model_zagruzka_klass, Marshrut_model):  # в качестве входных данных ипользуеться модель базы данных
+
+    print(id_tekush)
+    zagruzka_tekush = Model_zagruzka_klass.objects.get(id=id_tekush) # запись текущего значения записи загрузки
+    #
+
+    id_marshrut=zagruzka_tekush.marshrut_id # определяем айди маршрута из записи загрузки
+    id_polet1=Marshrut_model.objects.get(id=id_marshrut) # определяем текущее значение точки маршрута
+    print(id_polet1, "значение ")
+    id_polet = id_polet1.polet_id # из текущего значения маршрута получаем текущее айди поля главной записи
+
+    return   id_polet  # выходные данные количество полетов и id последней
+    # записи базы данных
+
+
+def kol_polet_tob(obj_model_tekush, obj_model_marshrut):  # в качестве входных данных ипользуеться модель базы данных
+
+    ''' начало блока определения ади последней записи /Polet_perevozka_model/ количества полетов '''
+    obj_model = obj_model_tekush  # cоздаем класс базы на основе  класса /poezdka/
+    obj_marsrut=obj_model_marshrut # класс на базе класса /маршрут/
+    last = obj_model.objects.all().order_by('id').last()  # последнее значение записи в БД  /poezdka/
+    zl = last.kol_posadok  # ДОСтаЕМ ЗНАЧЕНИЕ количество элементов (участков) маршрута  ИЗ "last"
+    # которое являеться последней записью в базе данных
+    id_poezka = last.id  # получаем id последней записи в базе данных
+    """конец блока"""
+    organ_zakazshik=last.organ_bezopasnosti
+    '''начало блока  добавление в словарь начальных значений поля полет для таблицы маршрут'''
+    #def add_install(zl):  # функция создает список к с начальными значениями
+        # поля /polet/ оно равно последнему элементу в таблице /Polet_perevozka_model/
+    kov_tob=last.kol_poputo_organov
+    print(kov_tob,"^^^^^^^^^^^^^^^^^^")
+    initiall_polet = []
+    for number in range(kov_tob):
+        if number==0:
+            dfff={'polet': obj_model.objects.last(),'organ_bezopasnosti': organ_zakazshik}
+            initiall_polet.append(dfff)
+        else:
+            dfff = {'polet': obj_model.objects.last()}
+            initiall_polet.append(dfff)
+    """конец блока"""
+
+    return initiall_polet, kov_tob  # выходные данные количество полетов и id последней
+    # записи базы данных, /initiall_marshrut/ - словарь элементов маршрута который потом будет добавлен в форму
+    # для инициализации начальных значений
+
+
+
+
+
+
+
+
+# ДАЛЕЕЕ МУСОР
+
+def id_polet_tekushi(id_tekush, Marshrut_model):  # в качестве входных данных ипользуеться модель базы данных
+
+    print(id_tekush)
+    marshrut_tekush = Marshrut_model.objects.get(id=id_tekush) # запись текущего значения точки маршрута
+    print(marshrut_tekush,"--")
+    id_polet=marshrut_tekush.polet_id # определяем айди главной записи
+
+    print(id_polet)
+    return   id_polet  # выходные данные количество полетов и id последней
+    # записи базы данных, /initiall_marshrut/ - словарь элементов маршрута который потом будет добавлен в форму
     # для инициализации начальных значений

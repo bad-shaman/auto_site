@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/forms_test.iml" filepath="$PROJECT_DIR$/.idea/forms_test.iml" />
+      <module fileurl="file://L:/Git2/library_example/templates/.idea/templates.iml" filepath="L:/Git2/library_example/templates/.idea/templates.iml" />
     </modules>
   </component>
 </project>

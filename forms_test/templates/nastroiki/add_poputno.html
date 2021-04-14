@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{%  block content %}
+        <form  method="POST">
+           {% csrf_token %}
+
+    <table>
+        <h1> Спиок перевозимых органов безопасности</h1>
+        {{ form.as_table }}
+    </table>
+
+            <input type="submit" value="Отправить данные++">
+
+        </form>
+
+
+{%  endblock content %}
