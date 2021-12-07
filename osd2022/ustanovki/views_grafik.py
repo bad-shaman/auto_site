@@ -13,6 +13,9 @@ for tek_av_podrazdelen in qweri:
     labels.append(step1)
     values.append(step2)
 
+
+
+
 # labels = ['Вертолеты','Самолеты','БАС']
 # values = [450, 2500, 1053]
 

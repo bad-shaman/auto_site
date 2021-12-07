@@ -28,6 +28,7 @@ class Av_Podrazdelenie_Model(models.Model):
                                                        "в кг",
                                           null=True, blank=True)
 
+
     # inerval_vremeni=models.DateTimeField(input_formats=['%I:%M %p'])
 
     # выполняем дополнительное дейссвтие перед сохранением так же можно и
@@ -61,13 +62,11 @@ class Av_Podrazdelenie_Model(models.Model):
         # параметр для изменения параметров  базы
         # данных
         # managed = True
-
-        db_table = 'Cвдения об авиа'
+        db_table = 'Cвдения ОБЩИЕ'
         # отображение в названиe внутри в таблице админки
         verbose_name = 'Статус авиа'
         # отображение названия таблицы админки на главной сранице
         verbose_name_plural = 'СВЕДЕНИЯ о ав. подр.'
-
         # определяет по каким полям будет осуществляться сортировка
         ordering = ['id']
         unique_together = ('av_podrazd','id_nomer',)

@@ -1,9 +1,9 @@
-import time
-import jsonpickle
-import json
-import plotly.express as px
-import pandas
-import numpy
+# import time
+# import jsonpickle
+# import json
+# import plotly.express as px
+# import pandas
+# import numpy
 
 
 from django.contrib import messages# библиотека вывода сообщений

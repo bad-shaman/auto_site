@@ -107,7 +107,7 @@ class Obespezenie_Deiatelnosti_model(models.Model):
 class Letnai_Podgotovka_model(models.Model):
     av_podrazd = models.ForeignKey(Av_Podrazdelenie_Model, on_delete=models.CASCADE, verbose_name="Авиационное подразделение")
     tip_AT = models.CharField(verbose_name='Тип АТ', choices=tip_at, max_length=120)
-    vid_letnoi_podgotov=models.CharField(verbose_name='Вид летной подготовки', choices=vid_letnoi_podgotovki, max_length=120)
+    vid_letnoi_podgot=models.CharField(verbose_name='Вид летной подготовки', choices=vid_letnoi_podgotovki, max_length=120)
     resurs_toplivo=models.IntegerField(verbose_name="Ресурс топлива в кг", default=0)
     letnie_resurs=models.DurationField(verbose_name="Ресурс в часах")
     resurs_toplivo_ostatok = models.IntegerField(verbose_name="Остаток топлива в кг", default=0)
@@ -135,19 +135,19 @@ class Letnai_Podgotovka_model(models.Model):
     # КОНЕЦ БЛОКА
 
     def __str__(self):
-        return 'Ав. подразделение - {0}, Вид летной - {1}'.format(self.av_podrazd, self.vid_letnoi_podgotov)
+        return 'Ав. подразделение - {0}, Вид летной - {1}'.format(self.av_podrazd, self.vid_letnoi_podgot)
 
     class Meta:
         # параметр для изменения параметров  базы
         # данных
         # managed = True
 
-        db_table = 'Вид деятельности летной подготовки'
+        db_table = 'Вид летной подготовки'
         # отображение в названиe внутри в таблице админки
-        verbose_name = 'Инфа о виде деятельности летной подготовке'
+        verbose_name = 'Инфа о виде летной подготовке'
         # отображение названия таблицы админки на главной сранице
         verbose_name_plural = 'СВЕДЕНИЯ о летной подготовке'
 
         # определяет по каким полям будет осуществляться сортировка
         ordering = ['id']
-        unique_together = ('av_podrazd','vid_letnoi_podgotov','tip_AT')
+        unique_together = ('av_podrazd','vid_letnoi_podgot','tip_AT')
