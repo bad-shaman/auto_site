@@ -20,7 +20,7 @@ text-align: left;
 .content1{
     border: 5px solid #992925;
     text-align: center;
-    color: #5ee28d;
+    color: #bde29c;
     font: 28px tahoma;
     /*отступ поля сверху*/
     margin: 20px;
@@ -213,14 +213,14 @@ input[type=submit]:hover, a.button:hover {
 /*@import url(http://fonts.googleapis.com/css?family=Roboto:500,300,400);*/
 /*свойства страницы (элемента боди)*/
 /*ЦВЕТ ПОДЛОЖКИ ШРИФТ И ЕГО ЦВЕТ*/
-/*body {*/
-    /*margin:0;*/
-    /*font-family:'Roboto', sans-serif;*/
-    /*font-weight:200;*/
-    /*color:#333;*/
-    /*background: #7aad95;*/
+body {
+    margin:0;
+    font-family:'Roboto', sans-serif;
+    font-weight:200;
+    color:#333;
+    background: #52ad49;
 
-/*}*/
+}
 /*!*цвет шрифта вывода списка*!*/
 /*a {*/
     /*color: #564aad;*/

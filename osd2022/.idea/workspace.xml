@@ -2,22 +2,12 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="ba4d4b46-bdad-42f9-a278-23aa3bdb93c3" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/../avto2021/.idea/dataSources.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../avto2021/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../avto2021/.idea/avto2021.iml" beforeDir="false" afterPath="$PROJECT_DIR$/../avto2021/.idea/avto2021.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../avto2021/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../avto2021/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ustanovki/static/css/base.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../avto2021/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../avto2021/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../avto2021/app/views/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/../avto2021/app/views/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/osd2022.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/osd2022.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/osd2022/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/osd2022/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ustanovki/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/ustanovki/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ustanovki/model/model_av_podrazdelen.py" beforeDir="false" afterPath="$PROJECT_DIR$/ustanovki/model/model_av_podrazdelen.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ustanovki/model/model_shtat.py" beforeDir="false" afterPath="$PROJECT_DIR$/ustanovki/model/model_shtat.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ustanovki/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/ustanovki/views_grafik.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ustanovki/templates/av_podrazdelen/add_av_podrazdelen.html" beforeDir="false" afterPath="$PROJECT_DIR$/ustanovki/templates/av_podrazdelen/add_av_podrazdelen.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mi_8.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/mi_8.xlsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ustanovki/static/css/base1.css" beforeDir="false" afterPath="$PROJECT_DIR$/ustanovki/static/css/base1.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ustanovki/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/ustanovki/templates/base.html" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -50,17 +40,31 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/ustanovki/templates/base.html">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="930">
-              <caret line="31" column="7" lean-forward="true" selection-start-line="31" selection-start-column="7" selection-end-line="31" selection-end-column="7" />
+            <state relative-caret-position="360">
+              <caret line="12" column="38" lean-forward="true" selection-start-line="12" selection-start-column="38" selection-end-line="12" selection-end-column="38" />
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/ustanovki/templates/av_podrazdelen/list_graf.html">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="780">
+              <caret line="32" column="15" lean-forward="true" selection-start-line="32" selection-start-column="15" selection-end-line="32" selection-end-column="15" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/ustanovki/static/css/base.css">
+          <provider selected="true" editor-type-id="text-editor" />
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/ustanovki/templates/av_podrazdelen/add_av_podrazdelen.html">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="180">
-              <caret line="6" lean-forward="true" selection-start-line="6" selection-end-line="6" />
+            <state relative-caret-position="330">
+              <caret line="11" column="39" lean-forward="true" selection-start-line="11" selection-start-column="39" selection-end-line="11" selection-end-column="39" />
             </state>
           </provider>
         </entry>
@@ -135,7 +139,6 @@
         <option value="$PROJECT_DIR$/ustanovki/forms/form_av_podrazd.py" />
         <option value="$PROJECT_DIR$/ustanovki/tesrs/tests_forms.py" />
         <option value="$PROJECT_DIR$/ustanovki/tesrs/tests_model.py" />
-        <option value="$PROJECT_DIR$/ustanovki/templates/base.html" />
         <option value="$PROJECT_DIR$/ustanovki/views/views_pandas.py" />
         <option value="$PROJECT_DIR$/ustanovki/views/views_av_podrazd.py" />
         <option value="$PROJECT_DIR$/ustanovki/url/url_av_podrazd.py" />
@@ -143,7 +146,6 @@
         <option value="$PROJECT_DIR$/ustanovki/templates/av_podrazdelen/list_graf.html" />
         <option value="$PROJECT_DIR$/ustanovki/views/views_graf.py" />
         <option value="$PROJECT_DIR$/ustanovki/static/css/base.css" />
-        <option value="$PROJECT_DIR$/ustanovki/static/css/base1.css" />
         <option value="$PROJECT_DIR$/ustanovki/model/ь.py" />
         <option value="$PROJECT_DIR$/ustanovki/data/organ_nomer.py" />
         <option value="$PROJECT_DIR$/requirements.txt" />
@@ -153,6 +155,8 @@
         <option value="$PROJECT_DIR$/ustanovki/models.py" />
         <option value="$PROJECT_DIR$/ustanovki/model/model_shtat.py" />
         <option value="$PROJECT_DIR$/ustanovki/templates/av_podrazdelen/add_av_podrazdelen.html" />
+        <option value="$PROJECT_DIR$/ustanovki/static/css/base1.css" />
+        <option value="$PROJECT_DIR$/ustanovki/templates/base.html" />
       </list>
     </option>
   </component>
@@ -201,6 +205,19 @@
               <item name="osd2022" type="b2602c69:ProjectViewProjectNode" />
               <item name="osd2022" type="462c0819:PsiDirectoryNode" />
               <item name="ustanovki" type="462c0819:PsiDirectoryNode" />
+              <item name="static" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="osd2022" type="b2602c69:ProjectViewProjectNode" />
+              <item name="osd2022" type="462c0819:PsiDirectoryNode" />
+              <item name="ustanovki" type="462c0819:PsiDirectoryNode" />
+              <item name="static" type="462c0819:PsiDirectoryNode" />
+              <item name="css" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="osd2022" type="b2602c69:ProjectViewProjectNode" />
+              <item name="osd2022" type="462c0819:PsiDirectoryNode" />
+              <item name="ustanovki" type="462c0819:PsiDirectoryNode" />
               <item name="templates" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
@@ -233,11 +250,11 @@
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="H:\Git\auto_site\osd2022\ustanovki\static\css" />
       <recent name="H:\osd2022\ustanovki\templates\av_podrazdelen" />
       <recent name="H:\osd2022\ustanovki\static" />
       <recent name="H:\osd2022\ustanovki\templates" />
       <recent name="H:\osd2022\ustanovki\templates\login" />
-      <recent name="H:\osd2022\ustanovki\views" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -369,8 +386,16 @@
       <workItem from="1638367960555" duration="382000" />
       <workItem from="1638792494910" duration="16000" />
       <workItem from="1638886750742" duration="116000" />
-      <workItem from="1638886959669" duration="3863000" />
+      <workItem from="1638886959669" duration="5503000" />
     </task>
+    <task id="LOCAL-00001" summary="7 Декабря">
+      <created>1638891000297</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1638891000297</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TestHistory">
@@ -382,7 +407,7 @@
     </history-entry>
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="131984000" />
+    <option name="totallyTimeSpent" value="133624000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -395,13 +420,14 @@
   </component>
   <component name="ToolWindowManager">
     <frame x="-8" y="-8" width="1936" height="1056" extended-state="6" />
+    <editor active="true" />
     <layout>
-      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.25" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.25" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
       <window_info id="Favorites" order="2" side_tool="true" />
       <window_info anchor="bottom" id="Message" order="0" />
       <window_info anchor="bottom" id="Find" order="1" />
-      <window_info active="true" anchor="bottom" id="Run" order="2" visible="true" weight="0.34127843" />
+      <window_info anchor="bottom" id="Run" order="2" visible="true" weight="0.2751896" />
       <window_info anchor="bottom" id="Debug" order="3" weight="0.55904657" />
       <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
       <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
@@ -421,6 +447,10 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="1" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="7 Декабря" />
+    <option name="LAST_COMMIT_MESSAGE" value="7 Декабря" />
   </component>
   <component name="editorHistoryManager">
     <entry file="file://$PROJECT_DIR$/../Vitrt_okruz/osd2021/Lib/site-packages/django/urls/resolvers.py" />
@@ -552,13 +582,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/ustanovki/templates/av_podrazdelen/list_graf.html">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="389">
-          <caret line="32" column="15" lean-forward="true" selection-start-line="32" selection-start-column="15" selection-end-line="32" selection-end-column="15" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/ustanovki/templates/av_podrazdelen/list_pandas.html">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="193">
@@ -570,13 +593,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="150">
           <caret line="5" selection-start-line="5" selection-end-line="5" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/ustanovki/static/css/base1.css">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-450">
-          <caret line="9" column="26" lean-forward="true" selection-start-line="9" selection-start-column="26" selection-end-line="9" selection-end-column="26" />
         </state>
       </provider>
     </entry>
@@ -699,17 +715,34 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/ustanovki/templates/base.html">
+    <entry file="file://$PROJECT_DIR$/ustanovki/static/css/base1.css">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="930">
-          <caret line="31" column="7" lean-forward="true" selection-start-line="31" selection-start-column="7" selection-end-line="31" selection-end-column="7" />
+        <state relative-caret-position="6660">
+          <caret line="222" column="1" lean-forward="true" selection-start-line="222" selection-start-column="1" selection-end-line="222" selection-end-column="1" />
         </state>
       </provider>
     </entry>
+    <entry file="file://$PROJECT_DIR$/ustanovki/static/css/base.css">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
     <entry file="file://$PROJECT_DIR$/ustanovki/templates/av_podrazdelen/add_av_podrazdelen.html">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="180">
-          <caret line="6" lean-forward="true" selection-start-line="6" selection-end-line="6" />
+        <state relative-caret-position="330">
+          <caret line="11" column="39" lean-forward="true" selection-start-line="11" selection-start-column="39" selection-end-line="11" selection-end-column="39" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/ustanovki/templates/base.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="360">
+          <caret line="12" column="38" lean-forward="true" selection-start-line="12" selection-start-column="38" selection-end-line="12" selection-end-column="38" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/ustanovki/templates/av_podrazdelen/list_graf.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="780">
+          <caret line="32" column="15" lean-forward="true" selection-start-line="32" selection-start-column="15" selection-end-line="32" selection-end-column="15" />
         </state>
       </provider>
     </entry>
