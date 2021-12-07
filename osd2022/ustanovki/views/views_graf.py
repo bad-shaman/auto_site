@@ -38,13 +38,13 @@ class Graph(TemplateView):
         values1 = [450, 2500, 1053]
 
         # круговая диаграмма
-        fig1 = go.Figure(data=[go.Pie(labels=labels1, values=values1)])
+        # fig1 = go.Figure(data=[go.Pie(labels=labels1, values=values1)])
 
         # линейная диаграмма
         fig = go.Figure([go.Bar(x=labels,y=values)])
         # fig.show()
         plt_div = plot(fig, output_type='div')
-
+        fig1 = plot(fig, output_type='div')
 
         context['graph'] = plt_div
         context['stop']=fig1

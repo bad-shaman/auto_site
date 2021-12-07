@@ -5,12 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b33d0e98-09c9-48a7-aa4d-c83b1753e4a3" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/../osd2022/ustanovki/static/css/base.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../osd2022/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../osd2022/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../osd2022/mi_8.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/../osd2022/mi_8.xlsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../osd2022/ustanovki/static/css/base1.css" beforeDir="false" afterPath="$PROJECT_DIR$/../osd2022/ustanovki/static/css/base1.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../osd2022/ustanovki/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/../osd2022/ustanovki/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../osd2022/ustanovki/views/views_graf.py" beforeDir="false" afterPath="$PROJECT_DIR$/../osd2022/ustanovki/views/views_graf.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../osd2022/ustanovki/views_grafik.py" beforeDir="false" afterPath="$PROJECT_DIR$/../osd2022/ustanovki/views_grafik.py" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -321,12 +317,12 @@
       <workItem from="1636959360226" duration="9318000" />
       <workItem from="1638367965372" duration="1088000" />
       <workItem from="1638885662389" duration="998000" />
-      <workItem from="1638886707241" duration="2813000" />
+      <workItem from="1638886707241" duration="3112000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="519635000" />
+    <option name="totallyTimeSpent" value="519934000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
