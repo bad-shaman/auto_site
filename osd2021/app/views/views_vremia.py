@@ -10,6 +10,7 @@ from django.contrib import messages
 from app.models.model_polet import MarshrutModel, PoletModel
 from app.models.model_polet import ModelVremiaVzleta, ModelVremiaPosadki
 from app.forms.form_vremia import FormVremiaVzleta, FormVremiaPosadki
+from app.forms.form_vremia import BaseVremiaVzletaFormSet
 from app.id_funkzia import inizial_marshrut
 from app.id_funkzia import id_polet_zagruzka
 
@@ -40,7 +41,7 @@ class AddVremiaVzleta(CreateView):
         модель базы данных, extra - сколько раз повторить элемент формы,/can_delete=True/ - элемент
         для отображения в форме пункта /удалить/, exclude - какие поля исключить"""
         form_set1 = modelformset_factory(ModelVremiaVzleta, extra=zl,
-                                         can_delete=True, exclude=("vremia_vzleta_is_save",))
+                                         can_delete=True, form=FormVremiaVzleta, formset=BaseVremiaVzletaFormSet)
         init=init[:-1] # удаляем конечную точку маршрута так как там только посадка
         # и нет взлета
         """ создаем экземпляр формы привязанный к текущему экземпляру объекта создания записи 
@@ -56,7 +57,7 @@ class AddVremiaVzleta(CreateView):
 
         # cоздаем экземпляр класса повторяющейся формы
         form_set = modelformset_factory(ModelVremiaVzleta,
-                                         can_delete=True, exclude=("vremia_vzleta_is_save",))
+                                         can_delete=True, form=FormVremiaVzleta, formset=BaseVremiaVzletaFormSet)
         self.formset = form_set(request.POST)# текущему экземпляру формы передаем пришедшие
         # данные POST запроса (в виде словаря)
         if self.formset.is_valid(): # если метод формы is_valid принимает значение True

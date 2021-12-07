@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+
+  <link href="{% static "css/base1.css" %}" rel="stylesheet">
+</head>
+<body>
+{#  блок для элементов меню (ссылки)#}
+    <div id="header">
+
+        <a href={% url 'list_av_teshik_url' %}>Cедения об АТ</a>
+        <a href={% url 'list_kvs_url' %}>Cедения о ВОДИТЕЛЯХ</a>
+
+{#        <a href={% url 'add_perevezeno_tob' %}>ЗАКАЗЧИКИ</a>#}
+{#         <a href={% url 'add_marshrut_url' %}>Маршрут</a>#}
+    </div>
+{#  Блок для отображения юзера и сведений если пользователь не зарегистрирован#}
+<span class="user">
+  {% if request.user.is_authenticated %}
+        Пользователь {{ request.user }},
+        <a href="{% url "logout" %}">Выход пользователя</a>
+    {% else %}
+                <a href={% url 'list_poezdka_url' %}>Вывод ОСНОВНЫХ ДАННЫХ</a>
+                <a href="{% url "login" %}">Вход</a>
+    {% endif %}
+</span>
+
+{#блок для содержания контента#}
+  <div id="content">
+    {% block content %}
+    {% endblock %}
+  </div>
+
+
+
+{# подключаем jquery из папки js#}
+  <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>  <!-- JQUERY HERE -->
+        <script>
+
+{#            Метод $(document).#}
+{#ready() – это функция jQuery, она получает в качестве аргумента код,#}
+{#который будет выполнен, когда удастся выстроить иерархию документа (Document#}
+{#Object Model – DOM)#}
+            $(document).ready(function(){
+
+{#Внутри обработчика мы добавили блочный тег Django и назвали его domready#}
+                {% block domready %}{% endblock %}
+            });
+        </script>
+
+</body>
+</html>

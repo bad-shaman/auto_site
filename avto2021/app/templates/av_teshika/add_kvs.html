@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{%  block content %}
+        <form  method="POST">
+           {% csrf_token %}
+{#        блок для вывода сообщений об ошибках валидации#}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>
+                    {{ message }}
+                </li>
+            {% endfor %}
+        </ul>
+{#   конец блока вывода сообщений об ошибка#}
+    <table>
+        <h1> Cведения о ВОДИТЕЛЯХ</h1>
+        {{ form.as_table }}
+{#        {% for formus in form %}#}
+{#            {{ formus }}#}
+{##}
+{#        {% endfor %}#}
+
+    </table>
+            <input type="submit" value="Отправить данные++">
+        </form>
+
+{%  endblock content %}

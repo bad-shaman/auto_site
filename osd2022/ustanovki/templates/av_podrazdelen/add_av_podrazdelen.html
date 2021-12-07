@@ -1,0 +1,64 @@
+{#указываем какой шаблон был взят за основу для расширения#}
+{% extends 'base.html' %}
+
+{#загружаем файлы статик#}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+    <form method="POST">
+        {% csrf_token %}
+        <h2> окно № 1 </h2>
+            {{ form.non_field_errors }}
+        <div id="marshrut">
+            <table border=30 cellpadding="=5">{#   энлементы оформления рамки таблицы#}
+
+                {#        горизонтальная линия#}
+                <hr>
+                <tr>{#                ячейка таблицы по горизонтали  #}
+
+{#                  цикл для пошагового вывода элементов формы#}
+                    {% for formus in form %}
+{#                        ячейка#}
+                        <td>
+{#                              вывод название поля#}
+{#                              {{ formus.help_text }}#}
+                                {{ formus.label_tag }}
+
+                        </td>
+                        <td>
+{#                              само поле#}
+                                {{ formus }}
+
+                        </td>
+                        <td>
+{#                        поле сообщения об ошибке#}
+                        <h4>{{ formus.errors }}</h4>
+
+                        </td>
+                </tr>
+                    {% endfor %}
+            </table>
+        </div>
+
+
+
+       {#  РАЗДЕЛ отображения  добавлении информации#}
+    <div id="changelist-form">
+        {%  if messages %}
+    <ul>
+        {% for mess in messages %}
+            <li>
+                <h1>{{ mess }}</h1>
+            </li>
+
+        {% endfor %}
+
+    </ul>
+    {% endif %}
+    </div>
+
+        <input type="submit" class="js-book-create-form">
+    </form>
+
+{% endblock content %}

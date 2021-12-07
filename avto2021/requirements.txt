@@ -1,0 +1,9 @@
+asgiref==3.3.1
+certifi==2018.11.29
+Django==2.2.13
+django-crispy-forms==1.7.2
+django-dynamic-formsets==0.0.8
+psycopg2==2.8.6
+pytz==2018.9
+sqlparse==0.4.1
+wincertstore==0.2

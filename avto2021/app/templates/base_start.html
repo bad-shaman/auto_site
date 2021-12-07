@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+
+    {#    подключаем файл каскадных стилей#}
+    <link href="{% static "css/base1.css" %}" rel="stylesheet">
+</head>
+<body>
+
+{#  блок для элементов меню (ссылки)#}
+
+<div id="header">
+
+    <H1 class="marshrut">Программа учета и анализа ОСД</H1>
+    <br>
+    <br>
+    <a href={% url 'list_poezdka_url' %} class="logo">Воздушная перевозка</a>
+    <br>
+    <br>
+    <a href="#" class="logo">Десант</a>
+    <br>
+    <br>
+    <a href="#" class="logo">Медицинска эвакуация</a>
+    <br>
+
+    <br>
+    <br>
+    <a href="#" class="logo">Разведка</a>
+    <br>
+    <br>
+    <a href="#" class="logo">Специальные задачи</a>
+    <br>
+    <br>
+    <a href="#" class="logo">Летная подготовка</a>
+    <br>
+    <br>
+    <a href="#" class="logo">Обеспечение деятельности</a>
+</div>
+<br>
+{% if request.user.is_authenticated %}
+    Пользователь {{ request.user }},
+    <div id="module-contents">
+        <a href={% url 'list_av_teshik_url' %} class="logo">Установочные данные по авиатехнике</a>
+        <br>
+        <a href={% url 'list_kvs_url' %} class="logo">Установочные данные по КВС</a>
+        <br>
+        <a href={% url 'list_resurs_url' %}>Cедения о Ресурсе</a>
+        <br>
+        <a href={% url 'list_gragik_url'%}>ГРАФИКИ</a>
+    </div>
+        {% else %}
+{#                если пользователь не вошел отображаем просто список и входв систему#}
+
+    <a href="{% url "login" %}">Вход</a>
+
+{% endif %}
+{#блок для содержания контента#}
+{#  <div id="content">#}
+{#    {% block content %}#}
+{#    {% endblock %}#}
+{#  </div>#}
+
+</body>
+</html>

@@ -1,12 +1,10 @@
-from django.forms import BaseModelFormSet
 from django.core.exceptions import ValidationError
-
+from django.forms import BaseModelFormSet
 from app.models.model_polet import PoletModel,MarshrutModel
+from django import forms
 
 
-from django.forms import ModelForm
-
-class FormPolet(ModelForm):
+class FormPolet(forms.ModelForm):
     class Meta:
         model = PoletModel
 
@@ -28,18 +26,30 @@ class FormPolet(ModelForm):
     #     self.fields['kol_poputo_organov'].disabled = True
     #     self.fields['kol_posadok'].disabled = True
 
-# функция валидл
-    def clean_kol_posadok(self):
-        kol_posadok=self.cleaned_data['kol_posadok']
-        if kol_posadok>20:
-            raise  ValidationError("количество посадок нарушает статью 12 НДАП")
-        return kol_posadok
+# метод для обработки ошибок поля топливо 'toplivo',
+#     если возникает условие то выводиться ошибка
+    def clean(self):
+        cleaned_data=super(FormPolet,self).clean()
+        if cleaned_data['toplivo']<=0:
+            raise  ValidationError("Значение должно быть положительным", code="invalid")
+        return cleaned_data
 
 
-class FormMarshrut(ModelForm):
+class FormMarshrut(forms.ModelForm):
+    list2 = forms.CharField()
+    def __init__(self, *args, **kwargs):
+        super(FormMarshrut, self).__init__(*args, **kwargs)
+
+        df = PoletModel.objects.last()
+
+        self.fields['list2'].initial=df # устанавливаем начальные значения
+        self.fields['polet'].widget = forms.HiddenInput()# скрываем поле ввода
+
+        self.fields['list2'].disabled = True# делаем поле не редактируемым
+
     class Meta:
         model=MarshrutModel
-        fields="__all__"
+        fields=['polet','punkt' ]
 
     # def __init__(self, *args, **kwargs):
     #         # ИНЦИЦЛИЗИРУЕМ НАЧАЛЬНЫЕ ЗНАЧЕНИЯ РОДИТЕЛЯ
@@ -57,10 +67,10 @@ class BaseAuthorFormSet(BaseModelFormSet):
 
 
 class BaseMarshrutFormSet(BaseModelFormSet):
-
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+        super(BaseMarshrutFormSet, self).__init__(*args, **kwargs)
+        self.queryset = MarshrutModel.objects.none()
 
     class Meta:
         model = MarshrutModel
-        fields = "__all__"
+        fields = ['polet','punkt' ]

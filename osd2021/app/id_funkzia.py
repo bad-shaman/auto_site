@@ -95,8 +95,9 @@ def inizial_zagruzka(id_tekush, Marshrut_model, Polet_model, PoputnoOrgani,  Mod
     initiall_spisok_tob = []
     for tut in tob_spisok_tekushi:      # цикл по текущему кверизету органов безопасности
         initiall_spisok_tob.append(tut)  # добавляем в список пошагово органы безопасности
+
     i = 0 # проход по списку начиаем с нулевого элемента
-    print("Текущий список",initiall_spisok_tob)
+    # print(tob_spisok_marshrut,"Текущий список",kol_tekushie_tob)
     for number in range(kol_poputno_tekushie): # итерация по списку количеству перевезенных
 
         dfff = {'marshrut': Marshrut_model.objects.get(id=id_tekush), 'organ_bezopasnosti': initiall_spisok_tob[i]}
@@ -113,6 +114,7 @@ def inizial_zagruzka(id_tekush, Marshrut_model, Polet_model, PoputnoOrgani,  Mod
     except:
         pass
 
+    print(initiall, "начальные значения")
     return  initiall, kol_poputno_tekushie  # выходные данные словарь /initiall/ с начальными
     # значениями маршрута и списка органов безопасности для окна загрузки выгрузки
     # /kol_poputno_tekushie/ количетво органов безопасности перевезенные
@@ -161,7 +163,7 @@ def kol_polet_tob(obj_model_tekush, obj_model_marshrut):  # в качестве 
             dfff = {'polet': obj_model.objects.last()}
             initiall_polet.append(dfff)
     """конец блока"""
-
+    print(initiall_polet,"^^^^^^^^^^^^^^^")
     return initiall_polet, kov_tob  # выходные данные количество полетов и id последней
     # записи базы данных, /initiall_marshrut/ - словарь элементов маршрута который потом будет добавлен в форму
     # для инициализации начальных значений
@@ -171,7 +173,7 @@ def id_polet_tekushi(id_tekush, Marshrut_model):  # в качестве вход
 
     marshrut_tekush = Marshrut_model.objects.get(id=id_tekush) # запись текущего значения точки маршрута
     print(marshrut_tekush,"--")
-    id_polet=marshrut_tekush.polet_id # определяем айди главной записи полет
+    id_polet=marshrut_tekush.polet_id # определяем айди главной записи
 
     print(id_polet)
     return   id_polet  # выходные данные id последней

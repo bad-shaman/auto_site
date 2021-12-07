@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <h1>Окно изменения (маршрута,времени, загрузки № 4) </h1>
+    {#    <div class="child">#}
+    <table>
+        <tr>
+            {% for polet_1 in marshrut %}
+                {#                <p>{{ forloop.counter }}: {{ polet_1 }}</p>#}
+                <div id="marshrut">
+                    <td>
+                        {#  из таблицы маршрута вызываем метод /get_update_marshrut_url/ для#}
+                        {# редактирования точек маршрута#}
+                        <a href="{{ polet_1.get_update_marshrut_url }}" class="breadcrumbs"> {{ polet_1 }}</a>
+                        <p></p>
+                        {# из таблицы маршрута используя текущий ади в качества аргумента вызываем из модели #}
+                        {# маршрута метод для перехода на старницу редактирования времени взлета#}
+                        <p></p>
+
+                        {#БЛОК ВЗЛЕТА И ПОСАДКИ#}
+                        {# если не первыйм элемент итерации то отобразить пункт посадка#}
+                        {% if not forloop.first %}
+                            <a href="{{ polet_1.get_detail_marshrut_posadka_url }}" class="button"> Посадка \ </a>
+                        {% endif %}
+                        {#                        если не последний элемент итерации отображать пункт взлет#}
+                        {% if not forloop.last %}
+                            <a href="{{ polet_1.get_detail_marshrut_vzlet_url }}" class="button"> Взлет / </a>
+                        {% endif %}
+                        <p></p>
+                        {# КОНЕЦ БЛОКА#}
+
+                        {# БЛОК ЗАГРУЗКИ И ВЫГРУЗКИ#}
+                        {% if not forloop.first %}
+                            <a href="{{ polet_1.get_detail_zagruzka_url }}" class="button"> Выгрузка</a>
+                        {% endif %}
+                        {% if not forloop.last %}
+                            <a href="{{ polet_1.get_detail_vigruzka_url }}" class="button"> Загрузка</a>
+                        {% endif %}
+                        {#  КОНЕЦ БЛОКА#}
+
+                    </td>
+                </div>
+            {% endfor %}
+    </table>
+
+{% endblock content %}

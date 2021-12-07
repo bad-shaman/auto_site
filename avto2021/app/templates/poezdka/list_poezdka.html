@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <h1> Основное окно вывода данных о полете (окно № 2 )</h1>
+
+    <div id="content">
+    {% load filtersandtags %}
+    <div id='myDiv'></div>
+    {#    </div>#}
+    {#    <h2>{{items}}111</h2>#}
+    {#            <script>#}
+    {#            var id=22;#}
+    {#            var id1=33;#}
+    {#            var id1={{graf.resurs_izrashodovan}};#}
+    {#             alert(id)#}
+    {#        </script>#}
+    {##}
+    {#    <div id='myDiv'}> </div>#}
+    {#   {% lst %}#}
+    {#    добавление ранее объявленных тегов шаблона пользователя#}
+    <div id="header">
+        <h2>{% utils %}</h2>
+    </div>
+{#    <div id="content">#}
+{#        <h2>{% nalet %}</h2>#}
+{#    </div>#}
+
+    <h4>{{ title1 }}</h4>
+    {#{{ graf|safe }}#}
+    {##}
+    {#    <div id="header">#}
+    {#    {% for graf in tob %}#}
+    {#        <h2>{{ graf.obshi_nalet }}</h2>#}
+    {##}
+    {#    {% endfor %}#}
+    {##}
+    {#</div>#}
+
+
+    {% for pol in form %}
+        {#            начало таблицы#}
+        <table border=1 cellpadding="=2">
+            <hr>
+            {#        горизонтальная линия#}
+            {#                ячейки по вертикали#}
+            <td>
+                Запись № {{ pol.id }}
+
+
+            </td>
+            <td>
+                {{ pol }}
+            </td>
+
+            {#конец таблицы#}
+        </table>
+
+        {#тег таблица в окантовке#}
+        <div id='info'>
+            <table border=1 cellpadding="=2">
+                <tr>{#                ячейка таблицы по горизонтали  #}
+
+                    {# блок отображает целосность данных или несоответсвие заполненных данных#}
+                    {#        отображение целосности маршрута    #}
+                    {#               ячеки будут по горизонтали ода возле другой#}
+                    <td>{{ pol.get_polet_marshrut_url }}</td>
+
+                    {#        отображение целосности взлета#}
+                    <td>{{ pol.get_polet_vzlet }}</td>
+                    {#        отображение целосности посадки    #}
+                    <td>{{ pol.get_polet_posadka }}</td>
+                    <td>{{ pol.get_zagruzka_vigruzka }}</td>
+
+                </tr>
+
+
+            </table>
+        </div>
+        {#        если юзер аутентифицирован то доступно изменение данных#}
+        {% if request.user.is_authenticated %}
+            <nav>
+                <a href="{{ pol.get_update_poezdka_url }}" class="button"> Редактир полет/</a>
+                <a href="{{ pol.get_delete_poezdka_url }}" class="button"> УДАЛИТЬ запись</a>
+                <a href="{{ pol.get_detail_poezdka_url }}" class="button"> Сведения о маршруте</a>
+                <a href="{{ pol.get_detail_poezdka_url2 }}" class="button"> Добавить сведения о маршруте</a>
+            </nav>
+        {% endif %}
+        <p></p>
+
+        <hr>{#        горизонтальная линия#}
+    {% endfor %}
+
+{% endblock content %}

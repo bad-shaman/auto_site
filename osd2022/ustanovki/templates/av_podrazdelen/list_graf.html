@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>График</title>
+    {% load static %}
+    {#    подключаем файл каскадных стилей#}
+    <link href="{% static "css/base1.css" %}" rel="stylesheet">
+{#  блок для элементов меню (ссылки)#}
+<div class="header1">
+    <a href={% url 'list_av_podrazd_url' %}> Cписок поразделений</a>
+    <a href="/" class="change-list">Добавить АП</a>
+</div>
+
+</head>
+<body>
+{#{{ graph|safe }}#}
+<div class="calendar">
+<h3 >Запланировано топливо</h3>
+{% if graph %}
+
+    {{ graph|safe }}
+
+{% endif %}
+</div >
+
+<div class="stop">
+
+    УРАААА!!!
+</div>
+
+
+<div class="content1">
+ <h4> cnjh</h4>
+    {% if stop %}
+
+    {{ stop|safe }}
+
+{% endif %}
+
+</div>
+{#{% if graph %}#}
+{#    <div style="width:3px;height: 2px;">#}
+{#        {{ graph|safe }}#}
+{#    </div>#}
+{#{% endif %}#}
+
+
+</body>
+</html>

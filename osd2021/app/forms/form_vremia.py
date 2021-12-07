@@ -23,6 +23,16 @@ class FormVremiaVzleta(ModelForm):
         model = ModelVremiaVzleta
         fields = ['marshrut', 'renewal_date', "vremia_nazala"]
 
+class BaseVremiaVzletaFormSet(BaseModelFormSet):
+    def __init__(self, *args, **kwargs):
+        super(BaseVremiaVzletaFormSet, self).__init__(*args, **kwargs)
+        self.queryset = ModelVremiaVzleta.objects.none()
+
+    class Meta:
+        model = ModelVremiaVzleta
+        fields = ['marshrut', 'renewal_date', "vremia_nazala"]
+
+
 
 class FormVremiaPosadki(ModelForm):
     """ ФУНКЦИЯ ФОРМЫ БАЗЫ ДАННЫХ О ВРЕМЕНИ ПОСАДКИ А ТАКЖЕ ИНИЦИАЛИЗАЦИИ НАЧАЛЬНЫХ ЗНАЧЕНИЙ"""

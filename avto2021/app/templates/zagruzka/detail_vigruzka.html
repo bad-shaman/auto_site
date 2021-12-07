@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+
+  <h6>{{ list_context }}</h6>
+    <h1>Окно детализации Выгрузки </h1>
+    {% for polet in vzlet1 %}
+<p></p>
+
+        <h2 style="color: brown">  Запись № {{ polet.id }}</h2>
+        <h2 style="color: blue">{{ polet.vremia_nazala }} <a href="{{  polet.get_update_vigruzka_url}}" class="button" > {{ polet.organ_bezopasnosti }}</a></h2>
+
+
+        <a href="{{  polet.get_delete_vigruzka_url}}"class="button"> УДАЛИТЬ запись о выгрузке</a>
+        <p></p>
+
+
+    {% endfor %}{##}
+
+{% endblock content %}

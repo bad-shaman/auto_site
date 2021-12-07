@@ -4,6 +4,16 @@ from app.models.model_polet import ModelPoputnoOrgani, PoletModel
 
 class FormPerevezeno(forms.ModelForm):
     """ ФУНКЦИЯ ФОРМЫ БАЗЫ ДАННЫХ О ВРЕМЕНИ ВЗЛЕТА А ТАКЖЕ ИНИЦИАЛИЗАЦИИ НАЧАЛЬНЫХ ЗНАЧЕНИЙ"""
+    list2 = forms.CharField()
+    def __init__(self, *args, **kwargs):
+        super(FormPerevezeno, self).__init__(*args, **kwargs)
+
+        df = PoletModel.objects.last()
+
+        self.fields['list2'].initial=df # устанавливаем начальные значения
+        self.fields['polet'].widget = forms.HiddenInput()# скрываем поле ввода
+
+        self.fields['list2'].disabled = True# делаем поле не редактируемым
     class Meta:
         model = ModelPoputnoOrgani
         fields = ['polet','organ_bezopasnosti' ]
@@ -11,7 +21,7 @@ class FormPerevezeno(forms.ModelForm):
 class BasePerevezenoFormSet(forms.BaseModelFormSet):
     def __init__(self, *args, **kwargs):
         super(BasePerevezenoFormSet, self).__init__(*args, **kwargs)
-
+        self.queryset = ModelPoputnoOrgani.objects.none()
 
     class Meta:
         model = ModelPoputnoOrgani

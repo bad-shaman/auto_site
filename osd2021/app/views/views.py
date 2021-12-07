@@ -1,11 +1,10 @@
+# библиотека вывода сообщений
+from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib import messages
+
 from django.forms import modelformset_factory
 from django.shortcuts import redirect
 from django.urls import  reverse, reverse_lazy
-
-# модуль для ограничения к методам в зависимости от прав пользователя
-from django.contrib.auth.mixins import LoginRequiredMixin
-
 from django.views.generic import CreateView, DeleteView, DetailView
 from django.views.generic import ListView, UpdateView
 from app.models.model_polet import PoletModel, MarshrutModel, ModelZagruzka, ModelVremiaVzleta, ModelVremiaPosadki
@@ -14,13 +13,16 @@ from app.id_funkzia import inizial_marshrut, polet_in_marshrut_install, id_polet
 
 
 # Окно № 1
-class AddPolet(CreateView):
+# Наследуемся от класса вывода сообщений и создания объектов
+class AddPolet(SuccessMessageMixin,CreateView):
     """ Добавление данных о поездке
     """
 
     model = PoletModel  # модель данных
     form_class = FormPolet  # бланк формы используемой для ввода данных
     template_name = "polet/add_polet.html"  # шаблон куда данные записываются
+    # вывод сообщения в окне о добавлении информации
+    success_message = "Данные полета добавлены в базу"
 
     # в случае успешного добавления
     # функция reverse_lazy  создает
@@ -59,9 +61,7 @@ class PoletUpdateView(UpdateView):
     def get_success_url(self):
         return reverse('list_polet_url')
 
-# КЛАСС удаления записи добавляем к нему класс LoginRequiredMixin
-# который ограничивает удаление если пользователь не авторизован
-class PoletDeleteView(LoginRequiredMixin,DeleteView):
+class PoletDeleteView(DeleteView):
     """КЛАСС удаления текущей записи"""
 
 
@@ -72,8 +72,7 @@ class PoletDeleteView(LoginRequiredMixin,DeleteView):
     # выполнения операции
     template_name = 'polet/delete_polet.html'
     success_msg = 'Запись удалена'
-    # если пользователь не автоизован будет выдано исключение 403
-    raise_exception = True
+
 
 # ОКНО № 2
 class PoletDetail(DetailView):
@@ -154,7 +153,7 @@ class AddMarshrut(CreateView):
         модель базы данных, extra - сколько раз повторить элемент формы,/can_delete=True/ - элемент
         для отображения в форме пункта /удалить/, exclude - какие поля исключить"""
         form_set1 = modelformset_factory(MarshrutModel, extra=zl,
-                                         can_delete=True, exclude=("marshrut_is_save",))
+                                         can_delete=True, exclude=("marshrut_is_save",),form=FormMarshrut,)
 
         #zl - количество полетов
         init = polet_in_marshrut_install(zl, PoletModel)  # функция для создания списка точек маршрута и передачу
@@ -173,21 +172,34 @@ class AddMarshrut(CreateView):
 
     def post(self, request, *args, **kwargs):
         """метод post для передачи заполненной формы"""
-
+        id_poezka, zl, init, kol_tob = inizial_marshrut(
+            PoletModel,
+            MarshrutModel)  # соответственно передаем значения из функции переменным /id_poezka, zl/
+        zl = zl + 1
         # cоздаем экземпляр класса повторяющейся формы
-        form_set = modelformset_factory(MarshrutModel,
-                                        can_delete=True, exclude=("marshrut_is_save",))
+
+        form_set = modelformset_factory(MarshrutModel, extra=zl,
+                                         can_delete=True, exclude=("marshrut_is_save",),form=FormMarshrut,)
         self.formset = form_set(request.POST)  # текущему экземпляру формы передаем пришедшие
         # данные POST запроса (в виде словаря)
         if self.formset.is_valid():  # если метод формы is_valid принимает значение True
             # тоесть форма валидна то записываем форму
             self.formset.save() # запись формы
-            messages.api.add_message(request, messages.SUCCESS, "Соообщение об ошибке АПИ")
+
+
+            # messages.api.add_message(request, messages.SUCCESS, "Информация добавлена")
+            messages.success(request, "Информация добавлена")# вывод сообщения в окне в
+            # случае успешного добавления
+
             return redirect("add_vzlet_url")  # перенаправляем после успеха на нужный url
             # по имени указанному в файле url
         else:  # если валидация не прошла выводи ошибку и с ранее введенными параметрами
             # снова отображаем форму
-            messages.api.add_message(request, messages.SUCCESS, "Ошибка!")
+
+            # messages.api.add_message(request, messages.SUCCESS, "Ошибка!")
+            messages.success(request, "ОШИБКА ДАННЫХ")  # вывод сообщения в окне в
+            # случае ошибки
+
             return super(AddMarshrut, self).get(request, *args, **kwargs)
 
     # cоздается контекст 'formset' который передаеться форме

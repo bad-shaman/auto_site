@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+
+{#    подключаем файл каскадных стилей#}
+  <link href="{% static "css/base1.css" %}" rel="stylesheet">
+</head>
+<body>
+
+{#  блок для элементов меню (ссылки)#}
+
+    <div id="header">
+      <a href="/add_poezdka_glavnoe/" class="logo">Транспортные задачи</a>
+        <a href={% url 'list_poezdka_url' %}>Данные поездок</a>
+        <a href="/" class="change-list">Главная</a>
+    </div>
+
+
+{#  Блок для отображения юзера и сведений если пользователь не зарегистрирован#}
+<span class="user">
+{#  если пользователь аутофицирован то отображаем емеенты меню#}
+
+     <h1> ВОЗДУШНАЯ ПЕРЕВОЗКА </h1>
+    {% if request.user.is_authenticated %}
+        Пользователь {{ request.user }},
+        <a href="{% url "logout" %}">Выход пользователя</a>
+        <a href={% url 'add_poezdka_url' %}>ВВОД  ДАННЫХ!</a>
+{#        <a href={% url 'list_av_teshik_url' %}>Cедения об АТ</a>#}
+{#        <a href={% url 'list_kvs_url' %}>Cедения о ВОДИТЕЛЯХ</a>#}
+    {% else %}
+{#                если пользователь не вошел отображаем просто список и входв систему#}
+        <a href="{% url "login" %}">Вход</a>
+    {% endif %}
+</span>
+
+{#блок для содержания контента#}
+  <div id="content">
+    {% block content %}
+
+    {% endblock %}
+
+  </div>
+
+
+
+        <!-- Plotly chart will be drawn inside this DIV --></div>
+{# подключаем jquery из папки js#}
+<script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>  <!-- JQUERY HERE -->
+<script src="{% static 'js/plotly-basic.min.js'%}"></script>
+<script src="{% static 'js/test.js' %}"></script>
+<script>
+
+    {#            Метод $(document).#}
+{#ready() – это функция jQuery, она получает в качестве аргумента код,#}
+{#который будет выполнен, когда удастся выстроить иерархию документа (Document#}
+{#Object Model – DOM)#}
+            $(document).ready(function(){
+{#Внутри обработчика мы добавили блочный тег Django и назвали его domready#}
+                {% block domready %}{% endblock %}
+            });
+        </script>
+
+
+
+
+</body>
+</html>

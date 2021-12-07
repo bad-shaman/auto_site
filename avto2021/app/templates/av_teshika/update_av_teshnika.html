@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{%  block content %}
+        <form  method="POST">
+         {{ formset }}
+      {{ formset.management_form }}
+           {% csrf_token %}
+    <table>
+        <h1>Окно редактирования данных вылета+</h1>
+        {{ form.as_table }}
+{#{{ company_form }}#}
+    </table>
+         <input type="submit" value="Отправить++">
+
+        </form>
+
+
+{%  endblock content %}

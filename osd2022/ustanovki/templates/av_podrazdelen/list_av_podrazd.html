@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <h1>Cведения по подразделениям (окно № 11)</h1>
+
+
+
+
+{#    цикл по элементам формы#}
+    {% for pol in form_av_podrazd %}
+
+        <nav>
+{#            значение элемента формы#}
+            <h3>{{ pol }}</h3>
+{#            вызов функции редактирвания через объект элемеента формы#}
+            <a href="{{ pol.get_update_avia_url }}" class="button"> Редактир </a>
+            <a href="{{ pol.get_delete_avia_url }}" class="button"> УДАЛИТЬ запись</a>
+        </nav>
+
+    {% endfor %}
+
+{% endblock content %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Окно детализации маршрута и ввода данных о загрузке /разгрузке+/ </h1>
+    <table>
+        <tr>
+            {% for polet_1 in marshrut %}
+                <div id="marshrut">
+                    <td>
+{#                    {% if not marshrut%}#}
+                        <a href="{{ polet_1.get_absolute_url_2 }}" class="breadcrumbs">  {{ polet_1 }}</a>
+                        <p></p>
+                        {% if not forloop.first %}
+                            <a href="{{ polet_1.get_add_vigruzka_url }}" class="button"> Выгрузка</a>
+                        {% endif %}
+
+                            {% if not forloop.last %}
+                                <a href="{{ polet_1.get_add_zagruzka_url }}" class="button"> Загрузка</a>
+                            {% endif %}
+
+{#                    {% endif %}#}
+                    </td>
+
+
+                </div>
+            {% endfor %}
+
+        </tr>
+    </table>
+
+
+{% endblock content %}

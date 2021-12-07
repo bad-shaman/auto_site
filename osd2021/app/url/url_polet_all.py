@@ -16,16 +16,21 @@ from app.views.views_zagruzka import MarshrutDetailZagruzka, MarshrutDetailVigru
 from app.views.views_zagruzka import  AddZagruzka, ZagruzkaUpdate, ZagruzkaDelete
 from app.views.views_zagruzka import AddVigruzka, VigruzkaUpdate, VigruzkaDelete
 
+from app.views.views_avteshnik import AddAvTechnika, AvTehnikUpdateView, \
+    AvTehnikListView, AvTehnikDeleteView
 
+from app.views.views_avteshnik import AddKVS, KVSUpdateView, KVSListView, KVSDeleteView
 
 urlpatterns = [
 
     # НАЧАЛО ГЛАВНОГО БЛОКА ВВОДА ДАННЫХ /ПОЛЕТ/
+    # элементами /редактирования данных, изменения данных, дополнительных сведений/
+    path('', PoletListView.as_view(), name='list_polet_url'),  # вывести запись
+
     # переход на страницу ввода данных
-    path('', AddPolet.as_view(), name='add_polet_url'),  # добавить запись
+    path('add_polet_glavnoe/', AddPolet.as_view(), name='add_polet_url'),  # добавить запись
     # переход на страницу с списком введенных данных главной страницы и
-    #элементами /редактирования данных, изменения данных, дополнительных сведений/
-    path('list/', PoletListView.as_view(), name='list_polet_url'),  # вывести запись
+
     #переход на страницу для удаления данных
     path('delete_polet/<int:pk>', PoletDeleteView.as_view(), name='delete_polet_url'),  # удалить, по именнованному
     # переход на страницу редактирования
@@ -100,8 +105,34 @@ urlpatterns = [
     path('add_marshrut_vigruzka/<int:pk>/', AddVigruzka.as_view(), name='add_marshrut_vigruzka_url'),
     path('update_vigruzka/<int:pk>', VigruzkaUpdate.as_view(), name='update_vigruzka_url'),
     path('delete_vigruzka/<int:pk>', VigruzkaDelete.as_view(), name='delete_vigruzka_url'),
-
     # Конец Блока!! ВЫГРУЗКА
+
+    # БЛОК для работы с данными ав. техники
+    # элементами /редактирования данных, изменения данных, дополнительных сведений/
+    path('list_av_teshika/', AvTehnikListView.as_view(), name='list_av_teshik_url'),  # вывести запись
+    # переход на страницу для удаления данных
+    path('add_av_teshika/', AddAvTechnika.as_view(), name='add_av_teshika_url_url'),  # добавить запись
+    path('delete_av_teshika/<int:pk>', AvTehnikDeleteView.as_view(), name='delete_av_teshik_url'),
+    # удалить, по именнованному
+    # переход на страницу редактирования
+    path('update_av_teshika/<int:pk>/', AvTehnikUpdateView.as_view(), name='update_avtechnik_url'),  # изменить
+    # переход на страницу уточнений (изменений)данных где есть элементы
+    #КОНЕЦ БЛОКА
+
+    # БЛОК для работы с данными ав. техники
+    # элементами /редактирования данных, изменения данных, дополнительных сведений/
+    path('list_kvs/',KVSListView.as_view(), name='list_kvs_url'),  # вывести запись
+    # переход на страницу для удаления данных
+    path('add_kvs/', AddKVS.as_view(), name='add_kvs_url'),  # добавить запись
+    path('delete_kvs/<int:pk>', KVSDeleteView.as_view(), name='delete_kvs_url'),
+    # удалить, по именнованному
+    # переход на страницу редактирования
+    path('update_kvs/<int:pk>/', KVSUpdateView.as_view(), name='update_kvs_url'),  # изменить
+    # переход на страницу уточнений (изменений)данных где есть элементы
+    # КОНЕЦ БЛОКА
+
+
+
 
     # # Начало блока для работы с загрузкой в точках посадки
     # path('vigruzka/', AddVigruzka.as_view(), name='add_vigruzka_url'),

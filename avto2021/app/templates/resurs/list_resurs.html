@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h6>{{ list_context }}</h6>
+         <h1>Cведения о ресурсе (окно № 7)</h1>
+    <a href={% url 'add_resurs_url' %}>Ввод данных по Ресурсу</a>
+    {% for pol in form1 %}
+
+{#блок изменения и удаления записи#}
+            <nav>
+                <h3>{{pol}}</h3>
+                <a href="{{  pol.get_update_resurs_url}}" class="button" > Редактир+ </a>
+                <a href="{{  pol.get_delete_resurs_url}}" class="button"> УДАЛИТЬ запись</a>
+{#                <a href="{{  pol.get_detail_polet_url}}"class="button"> Сведения омаршруте запись</a>#}
+
+            </nav>
+        <p></p>
+
+    {% endfor %}
+
+{% endblock content %}

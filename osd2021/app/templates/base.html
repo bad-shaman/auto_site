@@ -3,37 +3,86 @@
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>{% block title %}Транспортные задачи{% endblock %}</title>
+
   <link href="{% static "css/base.css" %}" rel="stylesheet">
 </head>
 <body>
   <div id="header">
-        <a href="/" class="logo">Транспортные задачи</a>
-        <a href={% url 'list_polet_url' %}>Вывод ОСНОВНЫХ ДАННЫХ</a>
+
+{#  если юзер зарегистрирован в системе то условие#}
+    {% if request.user.is_authenticated %}
+
+{#        <li {% if section == "dashboard" %} class="selected"{% endif %}>#}
+{#<a href="{% url "dashboard" %}">My dashboard</a>#}
+{#</li>#}
+
+        <title>{% block title %}Транспортные задачи{% endblock %}</title>
+        <a href={% url 'list_polet_url' %}>Транспортные задачи</a>
+        <a href={% url 'add_polet_url' %}>ВВОД  ДАННЫХ!</a>
+
+{#        <a href={% url 'list_polet_url' %}>Вывод ОСНОВНЫХ ДАННЫХ</a>#}
 {#        <a href={% url 'add_marshrut' %}>ВВОД МАРШРУТА</a>#}
 {#        <a href={% url 'list_marshrut_url' %}>Вывод МАРШРУТА</a>#}
-{#        <a href={% url 'add_vzlet_url' %}>Время взлета</a>#}
-        <a href={% url 'detail_polet_add_url' %}>Вввод доп. сведений</a>
+        <a href={% url 'add_vzlet_url' %}>Время взлета</a>
+        <a href={% url 'detail_polet_add_url' %}>Ввод доп. сведений</a>
+        <p></p>
+        <a href={% url 'list_av_teshik_url' %}>Cедения об АТ</a>
+        <a href={% url 'list_kvs_url' %}>Cедения об АТ</a>
+{#      <a href={% url 'login' %}>Вход</a>#}
+
+
+    {% endif %}
+
+
+{#  Блок для отображения юзера и сведений если пользователь не зарегистрирован#}
+<span class="user">
+  {% if request.user.is_authenticated %}
+        Пользователь {{ request.user }},
+        <a href="{% url "logout" %}">Выход пользователя</a>
+    {% else %}
+                <a href={% url 'list_polet_url' %}>Вывод ОСНОВНЫХ ДАННЫХ</a>
+                <a href="{% url "login" %}">Вход</a>
+    {% endif %}
+</span>
   </div>
+
+
+
+
+
+
+
 
   <div id="content">
     {% block content %}
     {% endblock %}
   </div>
- {% if request.user.is_authenticated and request.is_staff %}
-      <div class="admin-panel">
-      <a href="/admin" class="button">Admin</a>
-  </div>
+ 
+{#  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>#}
+{#  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>#}
+{#  jquery-3.6.0.min.js#}
+{#  <script>#}
+{#    $(document).ready(function() {#}
+{#      {% block domready %}#}
+{#      {% endblock %}#}
+{#    });#}
+{#  </script>#}
+{# подключаем jquery из папки js#}
+  <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>  <!-- JQUERY HERE -->
+        <script>
 
-  {% endif %}
+{#            Метод $(document).#}
+{#ready() – это функция jQuery, она получает в качестве аргумента код,#}
+{#который будет выполнен, когда удастся выстроить иерархию документа (Document#}
+{#Object Model – DOM)#}
+            $(document).ready(function(){
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
-  <script>
-    $(document).ready(function() {
-      {% block domready %}
-      {% endblock %}
-    });
-  </script>
+{#Внутри обработчика мы добавили блочный тег Django и назвали его domready#}
+                {% block domready %}{% endblock %}
+            });
+
+
+        </script>
+<script src="{% static 'js/test.js' %}"></script>
 </body>
 </html>

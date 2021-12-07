@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ОСД2022</title>
+
+    {% load static %}
+    {#    подключаем файл каскадных стилей#}
+    <link href="{% static "css/base1.css" %}" rel="stylesheet">
+</head>
+<body>
+
+{#  блок для элементов меню (ссылки)#}
+<div id="header">
+    <a href={% url 'list_av_podrazd_url' %}> Cписок поразделений</a>
+    <a href="/" class="change-list">Добавить АП</a>
+</div>
+
+{#  Блок для отображения юзера и сведений если пользователь не зарегистрирован#}
+<span class="user">
+{#  если пользователь аутофицирован то отображаем емеенты меню#}
+    {% if request.user.is_authenticated %}
+        Пользователь {{ request.user }},
+        <a href="{% url "logout" %}">Выход пользователя</a>
+        <a href={% url 'add_av_podrazd_url' %}>ВВОД  ДАННЫХ!</a>
+        <a href={% url 'list_graf' %}>График</a>
+        <a href={% url 'pandas' %}> ПАНДАСС</a>
+    {% else %}
+        {#                если пользователь не вошел отображаем просто список и входв систему#}
+        <a href="{% url "login" %}">Вход</a>
+    {% endif %}
+</span>
+
+
+
+{#блок для содержания контента#}
+<div id="content">
+    {% block content %}
+
+    {% endblock %}
+</div>
+
+
+
+
+
+</body>
+</html>

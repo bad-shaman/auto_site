@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{#{% load crispy_forms_tags %}#}
+{% block content %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <h1> Окно ввода загрузки № 4 </h1>
+
+        <table>
+                <h3> Текущий вылет: {{ polet_tekush }}</h3>
+                <h3> Маршрут</h3>
+                {% for pol in marshrut %}
+                    <td>
+                        <h4>{{ pol.punkt }}</h4>
+                        {#                                    <h4>{{ pol.get_views_zagruska }}</h4>#}
+                    </td>
+                {% endfor %}
+        </table>
+
+        <table>
+            {% for pol in passasir %}
+                <td>
+
+                    <h5>Орган безопасности - {{ pol.organ_bezopasnosti }}</h5>
+                    <h5>Загружено - {{ pol.kol_gruza_zagruzeno }} кг</h5>
+                    <h5>Загружено сотрудников - {{ pol.kol_passazirov_zagruzeno }}</h5>
+
+                </td>
+            {% endfor %}
+
+            {#   блок отображения непосредственно значений#}
+            {#Важный элемент СОДЕРЖИТ СЛУЖЕБНУЮ ИНФОРМАЦИЯ О НАБОРЕ ФОРМ#}
+            {{ form.management_form }}
+            {#    {{form}}#}
+            {#    {% for form1 in form %}#}
+            {#    {{ form1.name }}#}
+            {#        <div class="form-row">{{form1}}</div>#}
+            {#    {% endfor %}#}
+            {% for form1 in form %}
+                {{ form1 }}
+            {% endfor %}
+        </table>
+        <input type="submit" value="Отпр. данные загрузки">
+    </form>
+
+    {#    # РАЗДЕЛ отображения об ошибках и добавлении информации#}
+            {% if messages %}
+                <ul>
+                    {% for mess in messages %}
+                        <li>
+                            <h1>{{ mess }}</h1>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {#КОНЕЦ РАЗДЕЛА#}
+
+{% endblock content %}

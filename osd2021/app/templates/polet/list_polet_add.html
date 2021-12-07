@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
   <h6>{{ list_context }}</h6>
-         <h1>Основное окно №5, ввод дополнительных данных о полете</h1>
+         <h1>Основное окно ввода дополнительных данных о полете</h1>
     {% for pol in form %}
 
         <h3 style="color: #0e01a5">  Запись № {{ pol.id }}</h3>
@@ -10,7 +10,7 @@
 
             <nav>
 
-                <a href="{{  pol.get_detail_polet_add_url}}"class="button"> Добаовать к маршруту сведения о загрузке</a>
+                <a href="{{  pol.get_detail_polet_add_url}}"class="button"> Cведения о маршруте+</a>
 
             </nav>
             <p></p>

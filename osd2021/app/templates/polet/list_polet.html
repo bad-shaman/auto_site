@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
   <h6>{{ list_context }}</h6>
-         <h1>Основное окно вывода данных о полете (окно № 2)</h1>
+         <h1>Основное окно вывода данных о полете+ (окно № 2)</h1>
     {% for pol in form %}
 
         <h3>  Запись № {{ pol.id }}</h3>
@@ -13,14 +13,19 @@
             <h4>{{ pol.get_polet_posadka}}</h4>
 
 {#блок изменения и удаления записи#}
-            <nav>
+        {% if request.user.is_authenticated %}
+        <nav>
                 <a href="{{  pol.get_update_polet_url}}" class="button" > Редактир Полет</a>
                 <a href="{{  pol.get_delete_polet_url}}"class="button"> УДАЛИТЬ запись</a>
                 <a href="{{  pol.get_detail_polet_url}}"class="button"> Сведения омаршруте запись</a>
 
             </nav>
+       {% endif %}
         <p></p>
 
     {% endfor %}
+	<!-- Load plotly.js into the DOM -->
+
+
 
 {% endblock content %}

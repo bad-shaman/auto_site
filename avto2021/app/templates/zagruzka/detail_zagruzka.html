@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+
+  <h6>{{ list_context }}</h6>
+    <h1>Детализации загрузки  </h1>
+    <table>
+    <tr>
+
+        <td>
+            {% for polet in vzlet1 %}
+                <h2 style="color: brown">  Запись № {{ polet.id }}</h2>
+                <a href="{{  polet.get_update_zagruzka_url}}" class="button" > {{ polet.organ_bezopasnosti }}</a>
+                <a href="{{  polet.get_delete_zagruzka_url}}"class="button"> УДАЛИТЬ запись о загрузке</a>
+            {% endfor %}{##}
+        </td>
+
+        <td>
+            {% for key,values in  marshrut.items%}
+                    <h3>Орган безопасности - {{ values.1}},  загрузили: груз {{ values.3 }} кг., пассажиры {{ values.5 }} сотруд.</h3>
+                    <p></p>
+            {% endfor %}
+            </td>
+
+    </tr>
+    </table>
+
+{% endblock content %}

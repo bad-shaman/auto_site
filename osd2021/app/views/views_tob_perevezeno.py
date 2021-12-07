@@ -50,7 +50,7 @@ class AddPoputno(CreateView):
         #cоздаем экземпляр /modelformset_factory/ передаем в качестве параметров
         # модель базы данных, extra - сколько раз повторить элемент формы,/can_delete=True/ - элемент
         # для отображения в форме пункта /удалить/, exclude - какие поля исключить
-        form_set1 = modelformset_factory(ModelPoputnoOrgani, extra=kov_tob,fields="__all__", formset=BasePerevezenoFormSet)
+        form_set1 = modelformset_factory(ModelPoputnoOrgani, extra=kov_tob,fields="__all__", formset=BasePerevezenoFormSet, form=FormPerevezeno)
 
         init = initiall_polet # cписок органов безопасности передающиеся для начальных значений
         # в форму
@@ -63,7 +63,7 @@ class AddPoputno(CreateView):
 
         """метод post для передачи заполненной формы"""
         # cоздаем экземпляр класса повторяющейся формы
-        form_set = modelformset_factory(ModelPoputnoOrgani,fields="__all__")
+        form_set = modelformset_factory(ModelPoputnoOrgani,fields="__all__", formset=BasePerevezenoFormSet, form=FormPerevezeno)
 
         self.formset = form_set(request.POST)  # текущему экземпляру формы передаем пришедшие
         # данные POST запроса (в виде словаря)
@@ -82,7 +82,8 @@ class AddPoputno(CreateView):
             organ=self.formset.cleaned_data # список с данными из формы после валидации
             # print(organ,"метод клин")
             self.formset.save()
-            # messages.api.add_message(request, messages.SUCCESS, "List of categories successfully changed")
+            messages.info(request,  "Добалена информация")
+            # messages.api.add_message(request, messages.SUCCESS, "Добалена информация")
             return redirect("add_marshrut_url")  # перенаправляем после успеха на нужный url
             # по имени указанному в файле url
         else:  # если валидация не прошла выводи ошибку и с ранее введенными параметрами

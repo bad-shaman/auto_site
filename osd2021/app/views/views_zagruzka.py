@@ -1,5 +1,7 @@
 from django.contrib import messages
 from django import forms
+
+# модуль создания набора форм
 from django.forms import modelformset_factory
 from django.shortcuts import redirect
 from django.urls import reverse
@@ -22,7 +24,8 @@ class AddZagruzka(CreateView):
     obj_marshrut = None
     form_set1 = None
 
-    # queryset =ModelZagruzka.objects.last()
+    # queryset = Marshrut_model.objects.last()
+
 
     def get(self, request, *args, **kwargs):  # передаем в функцию
         # экземпляра класса реквест (данные содержащиеся в запросе)
@@ -39,17 +42,28 @@ class AddZagruzka(CreateView):
         # kol_tob=Polet_perevozka_model.objects.get(id_poezka)
         # dd=kol_tob.kol_poputo_organov
         # print(dd,"^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
+
+        # для создания набоа форм в качестве параметра береться молель бд /ModelZagruzka/,
+        # количество повторений окна /extra=/, элемент для удаления окна /can_delete=True/,
+        # общие параметра основного окна в котором располагаеться набор форм /formset=/ , само
+        # окно которое требуться повторить несколько раз
+        # если параметр   /form=/ не указан
+        # то окно создаеться атоматически и необходимо указывать параметр filds или exclude  и widgets
+
+
+        #ТОЕСТЬ / form_set1/ ЭТО КЛАСС СОЗДАННЫЙ НА ОСНОВЕ ДРУГИХ!!!!
         form_set1 = modelformset_factory(ModelZagruzka, extra=kov_tob,
-                                         can_delete=True, exclude=("zagruzka_is_save",),
-                                         formset=BaseZagruzkaFormSet, form=FormZagruzka )  # formset=BaseZagruzkaFormSet
+                                         can_delete=True, formset=BaseZagruzkaFormSet, form=FormZagruzka)  # formset=BaseZagruzkaFormSet
+
+
 # widgets={"organ_bezopasnosti":forms.TextInput(attrs={'cols': 60, 'rows': 10})}
         """ создаем экземпляр формы привязанный к текущему экземпляру объекта создания записи 
         и передаем параметры  /initial/ начальные параметры полей в виде словаря, queryset=Model_vremia_vzleta_class.objects.none() -
-        означает что форма будет пустая, ранеевведенные данные не будут присутствовать"""
+        означает что форма будет пуст будут присутствовать ЕСЛИ НУЖНЫ КОНКРЕТНЫЕ ЗНАЧЕНИЯ ВСТАВЛЯЕМ ПАРАМЕТРЫ ВЫБОРКИ """
         self.formset = form_set1(initial=marshrut, queryset=ModelZagruzka.objects.none())
 
         # self.formset = form_set1(queryset=Model_vremia_vzleta_class.objects.none())  # если не нужно выводить
-        # значения из базы ----- ВЫВЕСТИ ПУСТУЮ ФОРМУ
+        # значения из баая, ранеевведенные данные незы ----- ВЫВЕСТИ ПУСТУЮ ФОРМУ
         return super(AddZagruzka, self).get(request, *args, **kwargs)
 
     """метод post для передачи заполненной формы"""
@@ -61,22 +75,20 @@ class AddZagruzka(CreateView):
         # cоздаем экземпляр класса повторяющейся формы
 
         form_set = modelformset_factory(ModelZagruzka,
-                                        can_delete=True, exclude=("zagruzka_is_save",))
+                                        can_delete=True, can_order=True, exclude=("zagruzka_is_save",))
         self.formset = form_set(request.POST)  # текущему экземпляру формы передаем пришедшие
         # данные POST запроса (в виде словаря)
-        # print("КЛИИИИН1", self.formset)
         if self.formset.is_valid():  # если метод формы is_valid принимает значение True
             # тоесть форма валидна то записываем форму
-            # print("КЛИИИИН2", self.formset.cleaned_data)
             self.formset.save()
-            messages.api.add_message(request, messages.SUCCESS, "List of categories successfully changed")
+            # вывод сообщения в случае успешного добавления
+            messages.add_message(request, messages.SUCCESS, "Информация добавлена")
 
             # переход на страницу детализации по значению id главной записи
             return redirect('add_marshrut_zagruzka_url', pk=nn)
-        # return redirect('detail_polet_add_url', pk=id_tekushi)
+
         else:  # если валидация не прошла выводи ошибку и с ранее введенными параметрами
             # снова отображаем форму
-            # print("КЛИИИИН3", self.formset.cleaned_data)
             messages.api.add_message(request, messages.SUCCESS, "Ошибка какаято!")
             return super(AddZagruzka, self).get(request, *args, **kwargs)
 
@@ -229,7 +241,7 @@ class AddVigruzka(CreateView):
         для отображения в форме пункта /удалить/, exclude - какие поля исключить"""
 
         form_set1 = modelformset_factory(ModelVigruzka, extra=kov_tob,
-                                         can_delete=True, exclude=("vigruzka_is_save",), formset=BaseVigruzkaFormSet, form=FormVigruzka)
+                                         can_delete=True, exclude=("vigruzka_is_save",), formset=BaseVigruzkaFormSet)
         """ создаем экземпляр формы привязанный к текущему экземпляру объекта создания записи 
         и передаем параметры  /initial/ начальные параметры полей в виде словаря, queryset=Model_vremia_vzleta_class.objects.none() -
         означает что форма будет пустая, ранеевведенные данные не будут присутствовать"""

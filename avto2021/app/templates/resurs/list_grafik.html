@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% load filtersandtags %}
+  <h6>{{ list_context }}</h6>
+         <h1>Cведения о ресурсе (окно № 7)</h1>
+    <a href={% url 'add_resurs_url' %}>Ввод данных по Ресурсу</a>
+    {% for pol in form_sv_plan %}
+
+{#    <div id='myDiv'>#}
+        <h2>2{{ pol }}</h2>
+        <h1>1{% utils %}</h1>
+{#    </div>#}
+
+    {% endfor %}
+
+{% endblock content %}

@@ -1,0 +1,54 @@
+{#указываем какой шаблон был взят за основу для расширения#}
+{% extends 'base.html' %}
+
+{#загружаем файлы статик#}
+{% load static %}
+
+{#{% load widget_tweaks %}#}
+
+{% block content %}
+    <form method="POST">
+        {% csrf_token %}
+            <h2> окно № 1 </h2>
+
+
+        {{ title }}
+
+        <table>
+{##}
+{#            {% for formus in form %}#}
+{#            {{ formus.name}}#}
+{#                {{ form.message.id_for_label }}#}
+{#                    <h1>{{ formus.errors }}</h1>#}
+{#                     <h4>{{ formus }}</h4>#}
+{#                <h4>{{ formus.help_text }}</h4>#}
+{##}
+{##}
+{##}
+{#            {% endfor %}#}
+            {{ form.as_table }}
+{#            {{ form.non_field_errors }}#}
+        </table>
+
+        {#  РАЗДЕЛ отображения об ошибках и добавлении информации#}
+    {%  if messages %}
+    <ul>
+        {% for mess in messages %}
+            <li>
+                <h1>{{ mess }}</h1>
+            </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+{#КОНЕЦ РАЗДЕЛА#}
+
+
+        <input type="submit" class="js-book-create-form">
+    </form>
+
+{% block javascript %}
+    <script src="{% static 'js/books.js' %}"></script>
+{% endblock %}
+
+{% endblock content %}

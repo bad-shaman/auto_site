@@ -1,17 +1,68 @@
+{#указываем какой шаблон был взят за основу для расширения#}
 {% extends 'base.html' %}
+
+{#загружаем файлы статик#}
+{% load static %}
+
+{% load widget_tweaks %}
+
 {% block content %}
     <form method="POST">
         {% csrf_token %}
-            <table>
-        {#    <h> окно ввода данных о полете </h>#}
+            <h1> окно № 1 </h1>
+
+{#        {% for hidden in form.hidden_fields %}#}
+{#  {{ hidden }}#}
+{#{% endfor %}#}
+{##}
+{#{% for field in form.visible_fields %}#}
+{#  <div class="form-group">#}
+{#    <label for="{{ field.id_for_label }}">{{ field.label }}</label>#}
+{#    {{ field|add_class:'form-control' }}#}
+{#    {% for error in field.errors %}#}
+{#      <span class="help-block">{{ error }}</span>#}
+{#    {% endfor %}#}
+{#  </div>#}
+{#{% endfor %}#}
+
+        {#  РАЗДЕЛ отображения об ошибках и добавлении информации#}
+    {%  if messages %}
+    <ul>
+        {% for mess in messages %}
+            <li>
+                <h1>{{ mess }}</h1>
+            </li>
+
+        {% endfor %}
+
+
+    </ul>
+    {% endif %}
+{#КОНЕЦ РАЗДЕЛА#}
+
+
+
+
+
+        <table>
+
                 {{ form.as_table }}
 
-            </table>
 
 
-        <input type="submit" value="Отправить данные++">
+        </table>
+
+
+
+
+
+        <input type="submit" class="js-book-create-form">
 
     </form>
 
+{% block javascript %}
+    <script src="{% static 'js/books.js' %}"></script>
+
+{% endblock %}
 
 {% endblock content %}

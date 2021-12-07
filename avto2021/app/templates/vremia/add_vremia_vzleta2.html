@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{%  block content %}
+        <form  method="POST">
+           {% csrf_token %}
+            <h3>{{ polet }}</h3> <p></p>
+<H1> Окно ввода времени прибытия в точеки маршрута </H1>
+{#            cоздаем элементы таблицы и выстраиваем их в ряд #}
+{#            будет отображен список текщего маршрута#}
+            <table>
+                <tr>
+                    <td>
+                    <h3> Текущий мрашрут:      </h3>
+                    </td>
+                    {% for pol in marshrut %}
+                <td>
+
+                    <h4>{{ pol.punkt }} - </h4>
+
+                </td>
+            {% endfor %}
+            </tr>
+            </table>
+    <table>
+            {{ form.as_table }}
+    </table>
+
+            <input type="submit" value="Отпр. данные времени взлета">
+
+        </form>
+
+
+{%  endblock content %}

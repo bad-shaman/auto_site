@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+  <h6>{{ list_context }}</h6>
+    <h1>Детализации времени  приезда: {{ post }} </h1>
+    {% for polet in vzlet1 %}
+<p></p>
+
+        <h2 style="color: brown">  Запись № {{ polet.id }}</h2>
+        <h2 style="color: blue"> время приезда{{ polet.vremia_nazala }} <a href="{{  polet.get_update_vremia_posadki_url}}" class="button" > Редактир Время+</a></h2>
+
+
+        <a href="{{  polet.get_delete_vremia_posadki_url}}"class="button"> УДАЛИТЬ запись о времени</a>
+        <p></p>
+
+
+    {% endfor %}{##}
+
+
+{% endblock content %}
