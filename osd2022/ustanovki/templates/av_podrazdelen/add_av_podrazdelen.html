@@ -1,10 +1,8 @@
 {#указываем какой шаблон был взят за основу для расширения#}
 {% extends 'base.html' %}
-
 {#загружаем файлы статик#}
 {% load static %}
 {#{% load widget_tweaks %}#}
-
 {% block content %}
     <form method="POST">
         {% csrf_token %}
@@ -12,11 +10,9 @@
             {{ form.non_field_errors }}
         <div id="marshrut">
             <table border=30 cellpadding="=5">{#   энлементы оформления рамки таблицы#}
-
                 {#        горизонтальная линия#}
                 <hr>
                 <tr>{#                ячейка таблицы по горизонтали  #}
-
 {#                  цикл для пошагового вывода элементов формы#}
                     {% for formus in form %}
 {#                        ячейка#}

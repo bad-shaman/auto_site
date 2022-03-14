@@ -1,19 +1,33 @@
 from django.db import models
+from django.contrib.gis.db import models
+# from django.contrib.gis.db import models
+from datetime import date
+# import django.contrib.gis.db.models as models_gis
+
+from django.contrib.gis.gdal import DataSource
+
 from django.shortcuts import reverse  # модуль реверс , по условному имени возвращает url адрес
 
 from ustanovki.model.model_av_podrazdelen import Av_Podrazdelenie_Model
 from ustanovki.data.id_funkzia import gen_id
-from ustanovki.data.organ_nomer import spisok_av_podraz
+
 from  ustanovki.data.organ_nomer import tip_at, vid_deitelnosti, vid_letnoi_podgotovki
+# from osd2022.settings import world_shp
+
+# ds = DataSource(world_shp)
+
+# print(ds)
 
 # модель штат АТ связана с моделью ав. подразделения как один ко многим
 class Av_Podrazd_Shtat_Model(models.Model):
     av_podrazd = models.ForeignKey(Av_Podrazdelenie_Model, on_delete=models.CASCADE, verbose_name="Авиационное подразделение")
+    data=models.DateField(auto_created= date.today(),verbose_name="Дата уточнения сведений")
     tip_AT = models.CharField(verbose_name='Тип АТ', choices=tip_at, max_length=120)
     stat_AT=models.IntegerField(verbose_name="По штату АТ", default=0)
     nalizie_AT = models.IntegerField(verbose_name="Наличие АТ", default=0)
     stat_Ekipach=models.IntegerField(verbose_name="По штату экипажей")
     nalizie_Ekipach=models.IntegerField(verbose_name='Наличие экипажей')
+
 
     def save(self, *args, **kwargs):  # ALL the signature
 
@@ -58,6 +72,7 @@ class Av_Podrazd_Shtat_Model(models.Model):
 
 class Obespezenie_Deiatelnosti_model(models.Model):
     av_podrazd = models.ForeignKey(Av_Podrazdelenie_Model, on_delete=models.CASCADE, verbose_name="Авиационное подразделение")
+    data = models.DateField(verbose_name="Планируемый год", default=date.today())
     tip_AT = models.CharField(verbose_name='Тип АТ', choices=tip_at, max_length=120)
     vid_deiatel=models.CharField(verbose_name='Вид деятельности', choices=vid_deitelnosti, max_length=120)
     resurs_toplivo=models.IntegerField(verbose_name="Ресурс топлива в кг", default=0)
@@ -106,6 +121,7 @@ class Obespezenie_Deiatelnosti_model(models.Model):
 #
 class Letnai_Podgotovka_model(models.Model):
     av_podrazd = models.ForeignKey(Av_Podrazdelenie_Model, on_delete=models.CASCADE, verbose_name="Авиационное подразделение")
+    data = models.DateField(verbose_name="Планируемый год", default=date.today())
     tip_AT = models.CharField(verbose_name='Тип АТ', choices=tip_at, max_length=120)
     vid_letnoi_podgot=models.CharField(verbose_name='Вид летной подготовки', choices=vid_letnoi_podgotovki, max_length=120)
     resurs_toplivo=models.IntegerField(verbose_name="Ресурс топлива в кг", default=0)
@@ -151,3 +167,48 @@ class Letnai_Podgotovka_model(models.Model):
         # определяет по каким полям будет осуществляться сортировка
         ordering = ['id']
         unique_together = ('av_podrazd','vid_letnoi_podgot','tip_AT')
+
+
+# class LocationPoint(models.Model):
+#     point = models.PointField(srid=4326,dim=3)
+#     accuracy = models.FloatField(default=0.0)
+#     objects = models.GeoManager()
+
+
+class WorldBorder(models.Model):
+    # Regular Django fields corresponding to the attributes in the
+    # world borders shapefile.
+    av_podrazd = models.ForeignKey(Av_Podrazdelenie_Model, on_delete=models.CASCADE,
+                                   verbose_name="Авиационное подразделение")
+    name = models.CharField(verbose_name=" координаты АП",max_length=50)
+
+    lon = models.FloatField(verbose_name="широта")
+    lat = models.FloatField(verbose_name="долгота")
+
+    # GeoDjango-specific: a geometry field (MultiPolygonField)
+    plt=models.PointField(verbose_name="точка")
+    mpoly = models.MultiPolygonField(verbose_name="область",)
+
+    # Returns the string representation of the model.
+    def save(self, *args, **kwargs):  # ALL the signature
+
+        if not self.id:
+            self.id = gen_id(self.av_podrazd.id_nomer, WorldBorder)
+        super().save(*args, **kwargs)
+    def __str__(self):
+        return self.name
+    class Meta:
+        # параметр для изменения параметров  базы
+        # данных
+        # managed = True
+
+        db_table = 'Гео данные'
+        # отображение в названиe внутри в таблице админки
+        verbose_name = 'Инфа о геоданных'
+        # отображение названия таблицы админки на главной сранице
+        verbose_name_plural = 'СВЕДЕНИЯ о геоданных'
+
+        # определяет по каким полям будет осуществляться сортировка
+        ordering = ['id']
+        # unique_together = ('av_podrazd','vid_letnoi_podgot','tip_AT')
+

@@ -9,23 +9,23 @@ class Form_Av_Podrazd(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super(Form_Av_Podrazd, self).__init__(*args, **kwargs)
-        self.fields['zaplanirovan_nalet'].inizial = None
+        # self.fields['zaplanirovan_nalet'].inizial = None
 
     class Meta:
         model = Av_Podrazdelenie_Model
-        # fields='__all__'
+        fields='__all__'
 
-        fields = ['av_podrazd', 'nalizie_AT', 'nalizie_agob', 'mezregion', 'id_nomer',
-                  'zaplanirovan_nalet', 'resurs_izrashodovan','zaplanirovano_toplivo','razchod_topliva',]
-
-        # названия выводимых окон в виде словаря требуется при ручном рендеринге шаблона
-        labels = {'av_podrazd': 'Подразделение', 'nalizie_AT': 'Техника',
-                  'nalizie_agob': 'агоб', 'mezregion': 'межрегион', 'id_nomer': 'айдишник'}
-
-        help_texts = {'av_podrazd': 'Подразделение', 'nalizie_AT': 'Техника',
-                      'nalizie_agob': 'АГОБ', 'mezregion': 'Межрегион', 'id_nomer': 'айдишник'}
-
-
+        # fields = ['av_podrazd', 'nalizie_AT', 'nalizie_agob', 'mezregion', 'id_nomer',
+        #           'zaplanirovan_nalet', 'resurs_izrashodovan','zaplanirovano_toplivo','razchod_topliva',]
+        #
+        # # названия выводимых окон в виде словаря требуется при ручном рендеринге шаблона
+        # labels = {'av_podrazd': 'Подразделение', 'nalizie_AT': 'Техника',
+        #           'nalizie_agob': 'агоб', 'mezregion': 'межрегион', 'id_nomer': 'айдишник'}
+        #
+        # help_texts = {'av_podrazd': 'Подразделение', 'nalizie_AT': 'Техника',
+        #               'nalizie_agob': 'АГОБ', 'mezregion': 'Межрегион', 'id_nomer': 'айдишник'}
+        #
+        #
 
 
     # клин метод для проверки введенных значений айди чтобы оно было больше 10 но меньше 100

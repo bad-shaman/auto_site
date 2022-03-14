@@ -1,7 +1,22 @@
 
 import os
 
+import platform
+import pyproj
+# import pyproj
+from pathlib import Path
+import ustanovki
+
+# указываем путь к файлам географии
+
+world_shp = Path(ustanovki.__file__).resolve().parent / 'data_graniz' / 'TM_WORLD_BORDERS-0.3.shp'
+ss=[2,4,5]
+print(pyproj.__version__,dir(ss))
+print("@@@",ss.count(2))
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
+
+
+
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -34,8 +49,11 @@ INSTALLED_APPS = [
     'django.contrib.messages', # модуль вывода сообщений
     'django.contrib.staticfiles',#dj ango. contrib. staticfiles - реализует обработку статических файлов (см. гла-
     # ву 11). Необходимо, если в составе сайта имеются статические файлы.
-    'ustanovki.apps.UstanovkiConfig',# название самого приложение и путь его настройкам
 
+    'django.contrib.gis',
+    'ustanovki.apps.UstanovkiConfig',# название самого приложение и путь его настройкам
+    # 'djgeojson',
+    # 'jsonfield',
     # 'widget_tweaks',
 ]
 
@@ -48,7 +66,6 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',# django.contrib.sessions.rniddleware.SessionMiddleware - обеспечивает работу
 # сессий на низком уровне. Используется подсистемами разграничения доступа,
 # сессий и всплывающих сообщений
-    ''
     'django.middleware.locale.LocaleMiddleware',# обязательный модуль для русификации админки
 
     'django.middleware.common.CommonMiddleware',# dj ango .rniddleware. cornrnon. CommonМiddleware - участвует в предварительной обработке
@@ -77,6 +94,7 @@ TEMPLATES = [
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         # 'DIRS': [os.path.join(BASE_DIR, 'templates')]
 
+        # 'DIRS1': ['path/to/installed/django_admin_geomap/templates'],
         'DIRS': [os.path.join(BASE_DIR, 'ustanovki/templates')]     # указываем путь к шаблонам
         ,
         'APP_DIRS': True,
@@ -98,6 +116,9 @@ WSGI_APPLICATION = 'osd2022.wsgi.application'
 # https://docs.djangoproject.com/en/2.2/ref/settings/#databases
 
 DATABASES = {
+# default- Это конфигурация подключения к базе данных
+# по умолчанию. У вас всегда должен быть набор настроек по умолчанию.
+
     'default': {
 
 # ENGINE- формат используемой базы данных. Указывается как путь к модулю,
@@ -105,14 +126,20 @@ DATABASES = {
 # • django.dЬ.backends.sqliteЗ- SQLite;
 # • django.dЬ.backends.mysql-MySQL;
 # • django.dЬ.backends .postgresql - PostgreSQL;
-# • dj ango. dЬ. backends. oracle - Oracle;
+# • dj ango. dЬ. backends. oracle - Oracle
+        # 'ENGINE': 'django.db.backends.postgresql_psycopg2'- Это указывает Django использовать серверную часть
+        # Postgres. Это, в свою очередь, использует psycopg2
+        # библиотеку Python Postgres,
+        # ;
 
-        'ENGINE': 'django.db.backends.postgresql',
-        # NАМЕ - пуrъ к файлу базы данных, если используется SQLite, или имя базы данных
+        'ENGINE': 'django.contrib.gis.db.backends.postgis',
+        # 'ENGINE': 'django.db.backends.postgresql',
+        # 'ENGINE': 'django.contrib.gis.db.backends.postgis'
+        # NАМЕ - Имя базы данных, если используется SQLite, или имя базы данных
         # в случае серверных СУБД имя базы данных;
-        'NAME': 'osd2022',
+        'NAME': 'osd44',
         # USER - имя пользователя, от имени которого Django подключается к базе данных;
-        'USER': 'shaman',
+        'USER': 'postgres',
         # PASSWORD - пароль пользователя, от имени которого Django подключается
         # к базе;
         'PASSWORD': '1234',
@@ -174,3 +201,74 @@ LOGIN_URL = 'login'
 LOGOUT_URL = 'logout'
 # адрес, перейдя по которому, пользователь выйдет из своего
 # # аккаунта.
+da22=os.name
+# проверка типа платформы
+dd33=platform.architecture()[0]
+if da22=='nt':
+    OSGEO4W = r"C:\OSGeo4W"
+    # if '64' in platform.architecture()[0]:
+        # OSGEO4W += "64"
+    assert os.path.isdir(OSGEO4W), "Directory does not exist: " + OSGEO4W
+    os.environ['OSGEO4W_ROOT'] = OSGEO4W
+    os.environ['GDAL_DATA'] = OSGEO4W + r"\share\gdal"
+    os.environ['PROJ_LIB'] = OSGEO4W + r"\share\proj"
+    os.environ['PATH'] = OSGEO4W + r"\bin;" + os.environ['PATH']
+    GDAL_LIBRARY_PATH = r'C:\OSGeo4W\bin\gdal304.dll'
+#
+
+# Блок считывания шерп файла и парсинг его
+from django.contrib.gis.gdal import DataSource
+# from geodjango.settings import world_shp
+ds=DataSource(world_shp)
+lyo=ds[0]
+ss=lyo.fields
+print(ss,"Проверка",lyo)
+print(ss[7], "************")
+for data in lyo:
+    if data.get('NAME')=='Russia':
+        print("Значение",data.get('NAME'))
+        print(data.geom.num_points, 'Хрень')
+        print(len(data), "Количество элементов")
+
+UTM_X = 565718.523517
+UTM_Y = 3980998.9244
+srcProj = pyproj.Proj(proj="utm", zone="17",
+ellps="clrk66", units="m")
+dstProj = pyproj.Proj(proj='longlat', ellps ='WGS84',datum='WGS84')
+long ,lat = pyproj.transform(srcProj, dstProj, UTM_X, UTM_Y)
+# print ("Координата 17-й зоны UTM " +
+# "({:.4f},{:.4f}) ".format(UTM_X, UTM_Y) +
+# "=(:.4f),{:.4f}".format(long, lat))
+print(lat,"координата", long)
+
+angle = 315 # 315 градусов = северо-восток,
+distance = 10000
+geod = pyproj.Geod(ellps='clrk66')
+long2 ,lat2, invAngle = geod.fwd(long, lat ,angle, distance)
+print(lat2,"ещё",long2,"****",invAngle) #координаты и азимут
+
+# if os.name == 'nt':
+# import platform
+# OSGEO4W = r"C:\OSGeo4W"
+#     # if '64' in platform.architecture()[0]:
+# # OSGEO4W += "64"
+# assert os.path.isdir(OSGEO4W), "Directory does not exist: " + OSGEO4W
+# os.environ['OSGEO4W_ROOT'] = OSGEO4W
+# os.environ['GDAL_DATA'] = OSGEO4W + r"\share\gdal"
+# os.environ['PROJ_LIB'] = OSGEO4W + r"\share\proj"
+# os.environ['PATH'] = OSGEO4W + r"\bin;" + os.environ['PATH']
+# GDAL_LIBRARY_PATH = r'C:\OSGeo4W\bin\gdal304.dll'
+
+
+# import os
+# if os.name == 'nt':
+#     import platform
+#     OSGEO4W = r"C:\OSGeo4W"
+#     if '64' in platform.architecture()[0]:
+#         OSGEO4W += "64"
+#     assert os.path.isdir(OSGEO4W), "Directory does not exist: " + OSGEO4W
+#     os.environ['OSGEO4W_ROOT'] = OSGEO4W
+#     os.environ['GDAL_DATA'] = OSGEO4W + r"\share\gdal"
+#     os.environ['PROJ_LIB'] = OSGEO4W + r"\share\proj"
+#     os.environ['PATH'] = OSGEO4W + r"\bin;" + os.environ['PATH']
+#     GDAL_LIBRARY_PATH = r'C:\OSGeo4W64\bin\gdal300.dll

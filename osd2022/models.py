@@ -17,7 +17,7 @@ class C(models.Model):
 
     class Meta:
         managed = False
-        db_table = 'Cвдения об авиа'
+        db_table = 'C111'
 
 
 class AuthGroup(models.Model):

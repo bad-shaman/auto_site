@@ -7,7 +7,7 @@ body, html{
 /*отступ поля слева*/
     padding: 0px;
     /*цвет подложки*/
-      background: #4dad20;
+      background: #20ad71;
 }
 
 /*блок настроек шрифта всех дивов*/
@@ -36,7 +36,7 @@ text-align: left;
     /*заливка*/
     background: #e2d179;
 /*толщина границы блока и его цвет*/
-    border: 5px solid #559914;
+    border: 5px solid #499988;
     /*центровка текста*/
     text-align: center;
     color: #e20ead;
@@ -109,7 +109,7 @@ text-align: left;
     /*заливка*/
     background: #e2d179;
 /*толщина границы блока и его цвет*/
-    border: 5px solid #559914;
+    border: 5px solid #961d99;
     /*центровка текста*/
     text-align: center;
     color: #e20ead;
@@ -218,7 +218,7 @@ body {
     font-family:'Roboto', sans-serif;
     font-weight:200;
     color:#333;
-    background: #52ad49;
+    background: #ad7d9f;
 
 }
 /*!*цвет шрифта вывода списка*!*/

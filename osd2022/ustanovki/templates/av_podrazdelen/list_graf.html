@@ -15,8 +15,9 @@
 </head>
 <body>
 {#{{ graph|safe }}#}
-<div class="calendar">
-<h3 >Запланировано топливо</h3>
+{#<div class="calendar">#}
+<div class="content1">
+<h4 >Летная подготовка сотрудников (останток топлива)</h4>
 {% if graph %}
 
     {{ graph|safe }}
@@ -31,7 +32,7 @@
 
 
 <div class="content1">
- <h4> cnjh</h4>
+ <h4> Сборы специалистов СПДГ (остаток)</h4>
     {% if stop %}
 
     {{ stop|safe }}

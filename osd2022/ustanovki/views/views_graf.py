@@ -1,55 +1,64 @@
 # рисование диаграмм
-import plotly
-from plotly.offline import plot
 import plotly.graph_objects as go
-import pandas
+from django.views.generic import TemplateView
+from plotly.offline import plot
 
+from ustanovki.model.model_shtat import Letnai_Podgotovka_model
 
-from django.views.generic import  TemplateView
-from ustanovki.model.model_av_podrazdelen import Av_Podrazdelenie_Model
 
 class Graph(TemplateView):
     template_name = 'av_podrazdelen/list_graf.html'
+
     def get_context_data(self, **kwargs):
         context = super(Graph, self).get_context_data(**kwargs)
 
         # получаем данные из бд
-        av=Av_Podrazdelenie_Model.objects.all()
-        # создаем сисок для складирования данных
-        spisok=[[],[],[],]
-        # складируем данные по отдельности
-        for iter_1 in av:
-            spisok[0].append(iter_1.av_podrazd)
-            spisok[1].append(iter_1.zaplanirovano_toplivo)
-            spisok[2].append(iter_1.razchod_topliva)
+        # av=Av_Podrazdelenie_Model.objects.all()
+        # av=Letnai_Podgotovka_model.objects.all()
+        # # создаем сисок для складирования данных
+        # spisok=[[],[],[],]
+        # # складируем данные по отдельности
+        # for iter_1 in av:
+        #     spisok[0].append(iter_1.av_podrazd)
+        #     spisok[1].append(iter_1.zaplanirovano_toplivo)
+        #     spisok[2].append(iter_1.razchod_topliva)
+        #
 
-
-        qweri = Av_Podrazdelenie_Model.objects.all()
+        # qweri = Av_Podrazdelenie_Model.objects.all()
+        # qweri = Letnai_Podgotovka_model.objects.all()
+        qweri = Letnai_Podgotovka_model.objects.filter(
+            vid_letnoi_podgot='Летная подготовка отряда (Управления, Базы, Центра)')
         labels = []
         values = []
 
         for tek_av_podrazdelen in qweri:
-            step1 = tek_av_podrazdelen.av_podrazd
-            step2 = tek_av_podrazdelen.razchod_topliva
+            step1 = tek_av_podrazdelen.av_podrazd.av_podrazd
+            step2 = tek_av_podrazdelen.resurs_toplivo_ostatok
             labels.append(step1)
             values.append(step2)
 
-        labels1 = ['Вертолеты','Самолеты','БАС']
-        values1 = [450, 2500, 1053]
+        labels1 = []
+        values1 = []
+        qweri1 = Letnai_Podgotovka_model.objects.filter(vid_letnoi_podgot='Сборы специалистов СПДГ')
+        for tek_av_podrazdelen in qweri1:
+            step1 = tek_av_podrazdelen.av_podrazd.av_podrazd
+            step2 = tek_av_podrazdelen.resurs_toplivo_ostatok
+            labels1.append(step1)
+            values1.append(step2)
 
         # круговая диаграмма
-        # fig1 = go.Figure(data=[go.Pie(labels=labels1, values=values1)])
+        fig1 = go.Figure(data=[go.Pie(labels=labels1, values=values1)])
 
         # линейная диаграмма
-        fig = go.Figure([go.Bar(x=labels,y=values)])
+        fig = go.Figure([go.Bar(x=labels, y=values)])
         # fig.show()
+        # fig2 = go.Figure([go.Bar(x=labels1,y=values1)])
         plt_div = plot(fig, output_type='div')
-        fig1 = plot(fig, output_type='div')
-
+        # fig1 = plot(fig2, output_type='div')
+        fig1 = plot(fig1, output_type='div')
         context['graph'] = plt_div
-        context['stop']=fig1
-        print(context)
 
+        context['stop'] = fig1
 
         return context
 
@@ -63,7 +72,6 @@ class Graph(TemplateView):
         # div = plot()opy.plot(figure, auto_open=False, output_type='div')
         #
         #
-
 
 # class Grafik_ListView(ListView):  # Класс вывода информации на экран
 #
